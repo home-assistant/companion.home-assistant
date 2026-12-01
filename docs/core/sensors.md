@@ -61,8 +61,11 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.distance` | None | The estimated distance walked by the user since midnight local time. Units: meters, m |
 | `sensor.floors_ascended` | None | The approximate number of floors ascended by walking since midnight local time. |
 | `sensor.floors_descended` | None | The approximate number of floors descended by walking. Since |
+| `sensor.hinge_angle` | `status` | How far a folding iPhone is open, in degrees. Only updates while the app is open. [See Below](#hinge-sensors) |
+| `sensor.hinge_status` | `angle` | Whether a folding iPhone is closed, partially open, or fully open. Only updates while the app is open. [See Below](#hinge-sensors) |
 | [Kiosk sensors](#kiosk-sensors) | None | Sensors added by [Kiosk mode](../integrations/ios-kiosk-mode.md) that report the state of the kiosk device. |
 | `sensor.location_permission` | None | The current location permission that was selected by the user. The permission can be set via the location permission popup or modified in the iOS settings. |
+| `sensor.pose` | None | How a folding iPhone is being held. Only updates while the app is open. [See Below](#pose-sensor) |
 | `sensor.sim_1` | [See Below](#cellular-provider-sensor) | Name of your cellular provider. |
 | `sensor.sim_2` | [See Below](#cellular-provider-sensor) | Name of your cellular provider. |
 | `sensor.steps` | None | The number of steps taken by the user. |
@@ -751,13 +754,20 @@ The `health_connect_sleep_duration` sensor also provides a sleep stage timeline 
 ## Hinge sensors
 On a foldable device, these sensors report the position of the hinge. On a device that does not fold, they are not available.
 
+![iOS](/assets/iOS.svg)On a folding iPhone, the sensors only update while the app is open.
+
 ![Android](/assets/android.svg) <span class="beta">BETA</span> On Android 11 and later, the `sensor.hinge_status` sensor updates as soon as the device is folded or unfolded, even when the app is in the background. It uses the [WindowInfoTracker API](https://developer.android.com/reference/androidx/window/layout/WindowInfoTracker).
+
+![iOS](/assets/iOS.svg)The `sensor.hinge_angle` sensor reports how far the device is open, in degrees, rounded to one decimal place. Its `status` attribute holds the current state of `sensor.hinge_status`.
 
 The `sensor.hinge_status` sensor reports how far open the system considers the device. Possible states:
 
 - `closed`: the device is folded shut.
 - `partially_open`: the device is open, but not as far as it goes.
 - `fully_open`: the device is open as far as it goes.
+- ![iOS](/assets/iOS.svg)`unknown`: the system cannot tell how far the hinge is open.
+
+![iOS](/assets/iOS.svg)The `angle` attribute of `sensor.hinge_status` holds the current angle in degrees. To also know how the device is being held, such as upright like a book or on its side like a laptop, use the [Pose sensor](#pose-sensor).
 
 ## Interactive sensor
 ![Android](/assets/android.svg) This sensors state will reflect if the device is in an interactive state. This is typically when the screen comes on and off but may vary from device to device. This sensor will update as soon state changes are detected, data is provided by [PowerManager](https://developer.android.com/reference/android/os/PowerManager.html).
@@ -938,6 +948,22 @@ This sensor will only show up if a user explicitly grants the `Phone` permission
 ![Android](/assets/android.svg)<br />
 
 A sensor that represents the cellular signal strength in dBm provided by the SIM slot. Attributes will exist for signal quality and also Arbritary Strength Units. Due to power saving this data may not always be current. Data is provided by [TelephonyManager](https://developer.android.com/reference/android/telephony/TelephonyManager?hl=en).
+
+
+## Pose sensor
+![iOS](/assets/iOS.svg)<br />
+On a folding iPhone, this sensor reports how the device is being held, worked out from its hinge and orientation. It only updates while the app is open. Possible states:
+
+- `closed`: the device is folded shut.
+- `book`: partially open and held upright, like a book.
+- `laptop`: partially open on its side, with one half resting flat and the other upright.
+- <span class="beta">BETA</span> `tent`: partially open and standing on both edges with the hinge on top, however wide it is open.
+- `partially_open`: partially open in any other position.
+- <span class="beta">BETA</span> `flat_portrait`: fully open and held upright, with the screen taller than it is wide.
+- <span class="beta">BETA</span> `flat_landscape`: fully open and held upright, with the screen wider than it is tall.
+- `flat`: fully open and lying face up.
+- `flat_face_down`: fully open and lying face down.
+- `unknown`: the system cannot tell how far the hinge is open.
 
 
 ## Power save sensor
