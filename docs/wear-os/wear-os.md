@@ -95,11 +95,12 @@ The thermostat tile offers two layouts: Classic and Enhanced. Newly added tiles 
 
 ##### Classic layout
 
-Classic retains the original temperature adjustment controls and refresh button. The target temperature or target range is displayed prominently, with the current temperature below it.
+Classic retains the temperature adjustment controls and refresh button, with an optional power button. The target temperature or target range is displayed prominently, with the current temperature below it.
 
 * Use **+** and **−** to adjust the target temperature. When using the Home Assistant default temperature unit, Classic uses the temperature step supported by the climate entity.
 * In Heat/Cool (AUTO) mode, when the entity provides both heating and cooling targets, the buttons shift both targets together while preserving the difference between them and respecting temperature limits.
-* To select a specific HVAC mode, switch HVAC off, or control the fan directly, use Enhanced.
+* Enable the power button in the Classic tile settings to turn HVAC off or back on, where supported by the climate entity. Temperature adjustments are unavailable while HVAC is off.
+* To select a specific HVAC mode or control the fan directly, use Enhanced.
 
 ##### Enhanced layout
 
@@ -182,7 +183,7 @@ Open the Home Assistant app on your watch and go to **Settings** > **Thermostat*
 | --- | --- |
 | ![Enhanced thermostat fan, HVAC activity and secondary temperature button settings](/assets/wear-os/thermostat/thermostat-settings-3.png) | ![Enhanced thermostat secondary temperature buttons and entity name settings](/assets/wear-os/thermostat/thermostat-settings-4.png) |
 
-The Enhanced layout provides the following display options:
+Classic offers a separate power button setting. The Enhanced layout provides the following display options:
 
 * **Show HVAC mode buttons**: Show supported HVAC mode controls directly on larger displays or in the mode selection page on smaller displays.
 * **Show fan button if supported**: Show compatible fan controls directly on larger displays or in the mode selection page on smaller displays. Disabled by default.
@@ -208,7 +209,7 @@ Temperature unit overrides require a supported source temperature unit. The tile
 
 Both layouts process commands asynchronously. Rapid temperature adjustments build on pending changes rather than waiting for each command to finish. The tile can indicate that it is waiting for a thermostat response or that a change could not be confirmed.
 
-With automatic refresh enabled, both layouts can receive live state changes from Home Assistant during a limited observation period while the tile is in use. Changes made elsewhere in Home Assistant may therefore appear before the next scheduled refresh. The observation period is bounded and stops when the watch is no longer interactive. Selecting a manual refresh interval disables this live observation, but commands can still be monitored for confirmation. Tap the refresh button in Classic or an empty area of the Enhanced tile to request an immediate refresh. Wear OS controls when tiles can be refreshed, so immediate updates are not guaranteed.
+With automatic refresh enabled, both layouts can receive live state changes from Home Assistant during a limited observation period while the tile is in use. Changes made elsewhere in Home Assistant may therefore appear before the next scheduled refresh. Live observation is best-effort: it is limited in duration, stops when the watch is no longer interactive, and can be interrupted if Wear OS terminates the app process. External changes may not appear until the tile is refreshed. Selecting a manual refresh interval disables this live observation, but commands can still be monitored for confirmation. Tap the refresh button in Classic or an empty area of the Enhanced tile to request an immediate refresh. Wear OS controls when tiles can be refreshed, so immediate updates are not guaranteed.
 
 ## Complications
 
