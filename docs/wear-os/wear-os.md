@@ -85,6 +85,8 @@ You may use HTML to format the text displayed. The following tags are currently 
 
 The Thermostat tile displays the current temperature of a selected climate entity and, when available, its HVAC activity and target temperature. The controls depend on the capabilities of the selected entity.
 
+<span class='beta'>BETA</span> The enhanced thermostat controls described below are available in beta.
+
 #### Adjusting the temperature
 
 Use the minus and plus buttons to decrease or increase the target temperature by the configured temperature step. The tile uses the temperature step reported by the climate entity when available.
