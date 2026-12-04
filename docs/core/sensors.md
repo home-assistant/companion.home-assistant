@@ -50,7 +50,6 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.local_ip_address` | `Interface`, `IPv6` | <span class='beta'>BETA</span> The device's IPv4 address on the current network, preferring Wi-Fi, then cellular. Requires app version 2026.12.1 or later. |
 | `sensor.locale` | `Language`, `Region`, `Uses Metric System` | <span class='beta'>BETA</span> The device's language and region setting, for example `pt_BR`. Requires app version 2026.12.1 or later. |
 | `binary_sensor.low_data_mode` | None | <span class='beta'>BETA</span> Whether **Low Data Mode** is turned on for the current network. Requires app version 2026.12.1 or later. |
-| `sensor.next_calendar_event` | `Title`, `End`, `In Progress`, `Location`, `Calendar` | <span class='beta'>BETA</span> The start time of the next timed event in your calendars over the next 7 days, or of the event under way. All-day events are left out. Requires calendar access. Requires app version 2026.12.1 or later. |
 | `sensor.ssid` | None | The human-readable name of the Wi-Fi network the device is currently connected to. When off Wi-Fi, this sensor will report `Not Connected`. |
 | `sensor.storage` | [See Below](#storage-sensor) | The amount of total and available storage on your device. |
 | `sensor.thermal_state` | None | <span class='beta'>BETA</span> How hot the device is running, as rated by iOS: `nominal`, `fair`, `serious`, or `critical`. Requires app version 2026.12.1 or later. |
@@ -68,7 +67,7 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.audio_output_device` | `Is Bluetooth` | <span class='beta'>BETA</span> The name of the device audio is playing on, such as your headphones or your car. Requires app version 2026.12.1 or later. |
 | `sensor.average_active_pace` | None | The averaged pace calculated by iOS from pedometer data. Units: meters per second, m/s |
 | `binary_sensor.camera_motion` | [See Below](#camera-motion-sensor) | Motion detected by the device's front camera.  |
-| `binary_sensor.carplay` | None | <span class='beta'>BETA</span> Whether the iPhone is connected to CarPlay. Requires app version 2026.12.1 or later. |
+| `binary_sensor.carplay` | None | <span class='beta'>BETA</span> Whether the iPhone is connected to CarPlay, from the car's audio or from the app being open on the car's screen. Requires app version 2026.12.1 or later. |
 | `sensor.camera_stream` | [See Below](#camera-stream-sensor) | Status of the camera stream, which serves the front camera as an MJPEG camera on your local network.  |
 | `binary_sensor.device_locked` | None | <span class='beta'>BETA</span> Whether the device is locked. Only works when a passcode is set, and follows the lock a few seconds after the screen locks. Requires app version 2026.12.1 or later. |
 | `sensor.distance` | None | The estimated distance walked by the user since midnight local time. Units: meters, m |
@@ -78,6 +77,7 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.hinge_status` | None | Whether a folding iPhone is closed, partially open, or fully open. Only updates while the app is open. [See Below](#hinge-sensors) |
 | [Kiosk sensors](#kiosk-sensors) | None | Sensors added by [Kiosk mode](../integrations/ios-kiosk-mode.md) that report the state of the kiosk device. |
 | `sensor.location_permission` | None | The current location permission that was selected by the user. The permission can be set via the location permission popup or modified in the iOS settings. |
+| `sensor.next_calendar_event` | `Title`, `End`, `In Progress`, `Location`, `Calendar` | <span class='beta'>BETA</span> The start time of the next timed event in your calendars over the next 7 days, or of the event under way. All-day events are left out. Requires calendar access. Requires app version 2026.12.1 or later. |
 | `sensor.now_playing` | `Title`, `Artist`, `Album`, `Duration` | <span class='beta'>BETA</span> Whether the **Music** app is `playing`, `paused`, or `stopped`, and what it plays. iOS does not let apps see what other apps play. Requires **Media & Apple Music** access. Requires app version 2026.12.1 or later. |
 | `sensor.phone_call` | `Calls` | <span class='beta'>BETA</span> The state of calls on the device: `idle`, `ringing`, `dialing`, `active`, or `on_hold`. Includes calls in apps that report them to iOS, such as FaceTime. Requires app version 2026.12.1 or later. |
 | `sensor.pose` | None | How a folding iPhone is being held. Only updates while the app is open. [See Below](#pose-sensor) |
