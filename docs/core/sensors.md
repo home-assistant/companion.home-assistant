@@ -61,7 +61,7 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.distance` | None | The estimated distance walked by the user since midnight local time. Units: meters, m |
 | `sensor.floors_ascended` | None | The approximate number of floors ascended by walking since midnight local time. |
 | `sensor.floors_descended` | None | The approximate number of floors descended by walking. Since |
-| `sensor.hinge_angle` | None | How far a folding iPhone is open, in degrees. Only updates while the app is open. |
+| `sensor.hinge_angle` | None | How far a folding iPhone is open, in degrees, rounded to one decimal place. Only updates while the app is open. |
 | `sensor.hinge_status` | None | Whether a folding iPhone is closed, partially open, or fully open. Only updates while the app is open. [See Below](#hinge-sensors) |
 | [Kiosk sensors](#kiosk-sensors) | None | Sensors added by [Kiosk mode](../integrations/ios-kiosk-mode.md) that report the state of the kiosk device. |
 | `sensor.location_permission` | None | The current location permission that was selected by the user. The permission can be set via the location permission popup or modified in the iOS settings. |
@@ -753,8 +753,6 @@ The `health_connect_sleep_duration` sensor also provides a sleep stage timeline 
 ## Hinge sensors
 ![iOS](/assets/iOS.svg)<br />
 On a folding iPhone, these sensors report the position of the hinge. They only update while the app is open. On an iPhone that does not fold, they are not available.
-
-The `sensor.hinge_angle` sensor reports how far the device is open, in degrees, rounded to one decimal place.
 
 The `sensor.hinge_status` sensor reports how far open the system considers the device. Possible states:
 
