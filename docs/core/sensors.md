@@ -132,6 +132,7 @@ You can change the frequency of sensor updates by navigating to [Settings](https
 | [Health Connect Sensors](#health-connect-sensors) | Varies | Health and fitness data stored by other apps on your device in Health Connect. |
 | `binary_sensor.high_accuracy_mode` | None | The state of high accuracy mode on the device. |
 | `sensor.high_accuracy_update_interval` | None | The update interval for high accuracy mode on the device. |
+| `sensor.hinge_status` | None | <span class='beta'>BETA</span> Whether a foldable device is closed, partially open, or fully open. [See Below](#hinge-sensors) |
 | [Keyguard Sensors](#keyguard-sensors) | None | Sensors that represent various states about the device being locked or secured. |
 | `sensor.last_reboot` | [See Below](#last-reboot-sensor) | The timestamp of the device's last reboot. |
 | `sensor.last_update` | None | The state will reflect the intent that caused the last update to get sent. |
@@ -751,19 +752,20 @@ The `health_connect_sleep_duration` sensor also provides a sleep stage timeline 
 ![Android](/assets/android.svg) This sensors state will reflect the update interval for the device in seconds for [high accuracy mode](location.md#high-accuracy-mode). This sensor will update as soon as the value changes either manually or by the [notification command](../notifications/commands.md#high-accuracy-mode).
 
 ## Hinge sensors
-![iOS](/assets/iOS.svg)<br />
-On a folding iPhone, these sensors report the position of the hinge. They only update while the app is open. On an iPhone that does not fold, they are not available.
+On a foldable device, these sensors report the position of the hinge. On a device that does not fold, they are not available.
 
-The `sensor.hinge_angle` sensor reports how far the device is open, in degrees, rounded to one decimal place. Its `status` attribute holds the current state of `sensor.hinge_status`.
+![iOS](/assets/iOS.svg)On a folding iPhone, the sensors only update while the app is open.
 
-The `sensor.hinge_status` sensor reports how far open the system considers the device. Its `angle` attribute holds the current angle in degrees. Possible states:
+![Android](/assets/android.svg) <span class="beta">BETA</span> On Android 11 and later, the `sensor.hinge_status` sensor updates as soon as the device is folded or unfolded, even when the app is in the background. It uses the [WindowInfoTracker API](https://developer.android.com/reference/androidx/window/layout/WindowInfoTracker).
+
+The `sensor.hinge_status` sensor reports how far open the system considers the device. Possible states:
 
 - `closed`: the device is folded shut.
 - `partially_open`: the device is open, but not as far as it goes.
 - `fully_open`: the device is open as far as it goes.
-- `unknown`: the system cannot tell how far the hinge is open.
+- ![iOS](/assets/iOS.svg)`unknown`: the system cannot tell how far the hinge is open.
 
-To also know how the device is being held, such as upright like a book or on its side like a laptop, use the [Pose sensor](#pose-sensor).
+![iOS](/assets/iOS.svg)The `sensor.hinge_angle` sensor reports how far the device is open, in degrees, rounded to one decimal place. Its `status` attribute holds the current state of `sensor.hinge_status`. To also know how the device is being held, such as upright like a book or on its side like a laptop, use the [Pose sensor](#pose-sensor).
 
 ## Interactive sensor
 ![Android](/assets/android.svg) This sensors state will reflect if the device is in an interactive state. This is typically when the screen comes on and off but may vary from device to device. This sensor will update as soon state changes are detected, data is provided by [PowerManager](https://developer.android.com/reference/android/os/PowerManager.html).
