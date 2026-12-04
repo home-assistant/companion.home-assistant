@@ -433,7 +433,7 @@ A countdown timer's bar is drawn from the moment it is shown to the end of the t
 
 Set `timer_start` to the Unix timestamp the countdown began to fix where the bar starts. The bar then fills or drains between `timer_start` and `when`, and keeps its place across updates. Use an absolute `when` so every update can send the same end time.
 
-This example starts a 20-minute workout at 18:00 that ends at 18:20:
+This example starts a 20-minute workout now and ends 20 minutes later:
 
 ```yaml
 action:
@@ -445,8 +445,8 @@ action:
         tag: workout
         live_update: true
         chronometer: true
-        when: 1796408400
-        timer_start: 1796407200
+        when: "{{ (now().timestamp() + 1200) | int }}"
+        timer_start: "{{ now().timestamp() | int }}"
         progress_bar_direction: increasing
 ```
 
