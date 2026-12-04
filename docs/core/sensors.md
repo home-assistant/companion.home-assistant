@@ -44,6 +44,7 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.connection_type` | iOS: `Cellular Technology`<br />macOS: `Name`, `Hardware Address` | The current data connection being used by the device. On macOS, this requires app version 2021.2 or later. |
 | `binary_sensor.focus` | None | Whether focus is currently enabled. Requires iOS-2021.10 or later, macOS 12 update later this year. Will not work if Home Assistant is in the "Allowed Notifications" list, see [interruption level](../notifications/basic.md#interruption-level) for more. |
 | `sensor.geocoded_location` | [See Below](#geocoded-location-sensor) | Calculated address based on GPS data. |
+| [Kiosk sensors](#kiosk-sensors) | None | Sensors added by [Kiosk mode](../integrations/ios-kiosk-mode.md) that report the state of the kiosk device. |
 | `sensor.last_update_trigger` | None | The cause of the last update of location and sensor data from the device to Home Assistant |
 | `sensor.ssid` | None | The human-readable name of the Wi-Fi network the device is currently connected to. When off Wi-Fi, this sensor will report `Not Connected`. |
 | `sensor.storage` | [See Below](#storage-sensor) | The amount of total and available storage on your device. |
@@ -63,7 +64,6 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.floors_descended` | None | The approximate number of floors descended by walking. Since |
 | `sensor.hinge_angle` | `status` | How far a folding iPhone is open, in degrees. Only updates while the app is open. [See Below](#hinge-sensors) |
 | `sensor.hinge_status` | `angle` | Whether a folding iPhone is closed, partially open, or fully open. Only updates while the app is open. [See Below](#hinge-sensors) |
-| [Kiosk sensors](#kiosk-sensors) | None | Sensors added by [Kiosk mode](../integrations/ios-kiosk-mode.md) that report the state of the kiosk device. |
 | `sensor.location_permission` | None | The current location permission that was selected by the user. The permission can be set via the location permission popup or modified in the iOS settings. |
 | `sensor.pose` | None | How a folding iPhone is being held. Only updates while the app is open. [See Below](#pose-sensor) |
 | `sensor.sim_1` | [See Below](#cellular-provider-sensor) | Name of your cellular provider. |
@@ -776,7 +776,7 @@ Using the [History Stats Integration](https://www.home-assistant.io/integrations
 These sensors will reflect various states from the [Keyguard Manager](https://developer.android.com/reference/android/app/KeyguardManager). You will be able to determine if the device is actively locked, has a password setup or even if the device requires a password to unlock. These sensors will update with the periodic sensor interval.
 
 ## Kiosk sensors
-![iOS](/assets/iOS.svg)<br />
+![iOS](/assets/iOS.svg) ![macOS](/assets/macOS.svg)<br />
 [Kiosk mode](../integrations/ios-kiosk-mode.md) adds sensors so automations can react to the state of the kiosk device.
 
 The `binary_sensor.kiosk_mode` sensor reports whether the device is currently acting as a kiosk (`on`) or running the app normally (`off`).
@@ -785,9 +785,9 @@ The other kiosk sensors provide details about the device while it is in kiosk mo
 
 | Sensor | Description |
 | ------ | ----------- |
-| `sensor.kiosk_brightness` | The current screen brightness, as a percentage. |
+| `sensor.kiosk_brightness` | The current screen brightness, as a percentage (iOS and iPadOS only). |
 | `binary_sensor.kiosk_screensaver` | `on` while the screensaver is visible on screen, `off` when it is not. |
-| `sensor.kiosk_volume` | The current device output volume, as a percentage. |
+| `sensor.kiosk_volume` | The current device output volume, as a percentage (iOS and iPadOS only). |
 
 ## Last reboot sensor
 ![Android](/assets/android.svg)<br />

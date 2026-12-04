@@ -5,25 +5,25 @@ id: "notification-commands"
 
 The Companion apps offer a lot of different notification options. In place of posting an actual notification on the device you can instead send a command as the `message` to trigger certain actions on your phone. Read below to find out what commands are supported on each platform.
 
-![iOS](/assets/iOS.svg)
+![iOS](/assets/iOS.svg) ![macOS](/assets/macOS.svg)
 
 | Command | Description |
 | ------- | ----------- |
 | `request_location_update` | Request a location update from the device, [see below](#request-location-updates) for implications about this command. |
 | `clear_badge` | Silently removes the badge from the App icon without displaying a notification. |
 | `clear_notification` | Removes a notification or a live activity, [more details](basic.md#clearing). |
-| `update_complications` | Updates the complications on a paired Apple Watch. [More details](/apple-watch/complications.md). |
-| `update_widgets`* | Reloads the iOS widgets that show Home Assistant data. iOS decides whether the reload is allowed, so it might not happen every time. [More details](../integrations/iOS-widgets.md#how-often-widgets-update). |
+| `update_complications` | Updates the complications on a paired Apple Watch (iOS only). [More details](/apple-watch/complications.md). |
+| `update_widgets`* | Reloads the iOS or macOS widgets that show Home Assistant data. The system decides whether the reload is allowed, so it might not happen every time. [More details](../integrations/iOS-widgets.md#how-often-widgets-update). |
 | `kiosk_show_screensaver` | Shows the kiosk screensaver. Only works while the app is open, [see below](#kiosk-mode-commands). Requires screensaver enabled in kiosk settings. |
 | `kiosk_hide_screensaver` | Hides the kiosk screensaver. Only works while the app is open, [see below](#kiosk-mode-commands). |
 | `kiosk_set_screensaver_mode` | Sets the screensaver mode (requires `mode`). Only works while the app is open, [see below](#kiosk-mode-commands). |
 | `kiosk_set_screensaver_brightness` | Sets the screensaver dim level (requires `level`). Only works while the app is open, [see below](#kiosk-mode-commands). |
 | `kiosk_show_camera` | Shows a full-screen camera (requires `entity_id`). Only works while the app is open, [see below](#kiosk-mode-commands). |
 | `kiosk_hide_camera` | Hides the full-screen camera. Only works while the app is open, [see below](#kiosk-mode-commands). |
-| `kiosk_set_brightness` | Sets the screen brightness (requires `level`). Only works while the app is open, [see below](#kiosk-mode-commands). |
-| `kiosk_set_volume` | Sets the system volume (requires `volume`). Only works while the app is open, [see below](#kiosk-mode-commands). |
+| `kiosk_set_brightness` | Sets the screen brightness (requires `level`). iOS and iPadOS only (ignored on macOS). Only works while the app is open, [see below](#kiosk-mode-commands). |
+| `kiosk_set_volume` | Sets the system volume (requires `volume`). iOS and iPadOS only (ignored on macOS). Only works while the app is open, [see below](#kiosk-mode-commands). |
 | `kiosk_reload` | Reloads the dashboard. Only works while the app is open, [see below](#kiosk-mode-commands). |
-| `kiosk_default` | Returns to the configured kiosk server and dashboard. Only works while the app is open, [see below](#kiosk-mode-commands). |
+| `kiosk_default` | Dismisses any open camera overlay and returns to the configured kiosk server and dashboard (or the server default). Only works while the app is open, [see below](#kiosk-mode-commands). |
 
 \* On iOS, manual widget reloads are limited to around 40-70 per 24 hour, depending on how often you look at the widget. This will not always reset at exactly midnight.
 
@@ -530,7 +530,7 @@ automation:
 
 ## Kiosk mode commands
 
-![iOS](/assets/iOS.svg)
+![iOS](/assets/iOS.svg) ![macOS](/assets/macOS.svg)
 
 [Kiosk mode](../integrations/ios-kiosk-mode.md) can be controlled remotely by sending one of the kiosk commands as the `message`. For example, you can show the screensaver at night, or bring a camera up on a wall-mounted panel when motion is detected.
 
@@ -546,10 +546,10 @@ Kiosk commands are only handled while the Companion app is open and in the foreg
 | `kiosk_set_screensaver_brightness` | Set the screensaver dim level (how bright the screen stays in `dim` mode). Requires `level`. |
 | `kiosk_show_camera` | Show a full-screen camera stream. Requires an `entity_id` pointing to a `camera.` entity. |
 | `kiosk_hide_camera` | Hide the camera stream. |
-| `kiosk_set_brightness` | Set the screen brightness. Requires `level`. |
-| `kiosk_set_volume` | Set the system volume. Requires `volume`. |
+| `kiosk_set_brightness` | Set the screen brightness (iOS and iPadOS only; ignored on macOS). Requires `level`. |
+| `kiosk_set_volume` | Set the system volume (iOS and iPadOS only; ignored on macOS). Requires `volume`. |
 | `kiosk_reload` | Reload the dashboard. |
-| `kiosk_default` | Return to the configured kiosk server and dashboard (or the server default when no dashboard is set). Useful to make sure the kiosk is back on its main dashboard after someone has navigated away. |
+| `kiosk_default` | Dismiss any open camera overlay and return to the configured kiosk server and dashboard (or the server default when kiosk mode is off or no dashboard is set). Useful to make sure the kiosk is back on its main dashboard after someone has navigated away. |
 
 `level` and `volume` are a percentage from `0` to `100`. A value of `1` or less is treated as a fraction, so `0.5` is the same as `50`. `mode` is one of `clock`, `dim`, or `blank`.
 
