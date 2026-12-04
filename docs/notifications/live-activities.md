@@ -277,6 +277,7 @@ A platform badge (![iOS](/assets/iOS.svg) / ![Android](/assets/android.svg)) mar
 | ![iOS](/assets/iOS.svg) `text_color` | string | Lock Screen text color. Defaults to a color that contrasts the background. See [Custom colors](#custom-colors). |
 | ![iOS](/assets/iOS.svg) `progress_bar_color` | string | Progress bar color, same format as `notification_icon_color`. Falls back to `notification_icon_color` when omitted. |
 | ![iOS](/assets/iOS.svg) `progress_bar_direction` | string | How the progress bar fills: `increasing` fills up as progress advances, `decreasing` drains instead. When omitted, a progress bar fills up and a countdown timer drains. See [Progress bar direction](#progress-bar-direction). |
+| ![iOS](/assets/iOS.svg) `timer_start` | number | Unix timestamp where a countdown timer's bar starts, so the bar keeps its place across updates and redraws. When omitted, the bar starts from the moment it is drawn. See [Keeping the timer bar in place](#keeping-the-timer-bar-in-place). |
 | ![iOS](/assets/iOS.svg) `relevance_score` | number | <span class='beta'>BETA</span> Priority from `0.0` to `1.0` used to order several Live Activities. The highest score takes the Dynamic Island and the top of the Lock Screen; ties go to the activity that started first. Values outside the range are clamped. New activities start at `0.5` when omitted. See [Ordering multiple activities](#ordering-multiple-activities). |
 | ![Android](/assets/android.svg) `alert_once` | boolean | If `true`, the notification plays sound or vibration only once. |
 | ![Android](/assets/android.svg) `sticky` | boolean | If `true`, the notification stays when the user taps it. |
@@ -425,6 +426,57 @@ action:
 The bar starts empty and fills on its own as the 45-minute countdown runs, reaching full when the timer ends.
 
 If you send a value other than `increasing` or `decreasing`, the app ignores it and uses the default direction.
+
+#### Keeping the timer bar in place
+
+A countdown timer's bar is drawn from the moment it is shown to the end of the timer. When the activity is updated or redrawn, the bar starts again from that moment, so a bar that was half full can go back to empty while the timer keeps counting down.
+
+Set `timer_start` to the Unix timestamp the countdown began to fix where the bar starts. The bar then fills or drains between `timer_start` and `when`, and keeps its place across updates. Use an absolute `when` so every update can send the same end time.
+
+This example starts a 20-minute workout at 18:00 that ends at 18:20:
+
+```yaml
+action:
+  - action: notify.mobile_app_<your_device_id_here>
+    data:
+      title: "Workout"
+      message: "Session in progress"
+      data:
+        tag: workout
+        live_update: true
+        chronometer: true
+        when: 1796408400
+        timer_start: 1796407200
+        progress_bar_direction: increasing
+```
+
+To update the text and keep the bar where it is, send the same `when` and `timer_start` again:
+
+```yaml
+action:
+  - action: notify.mobile_app_<your_device_id_here>
+    data:
+      title: "Workout"
+      message: "Halfway there"
+      data:
+        tag: workout
+        live_update: true
+        chronometer: true
+        when: 1796408400
+        timer_start: 1796407200
+        progress_bar_direction: increasing
+```
+
+To start the bar over without changing the end time, send a new `timer_start`, such as `"{{ now().timestamp() | int }}"`.
+
+With a [timer helper](https://www.home-assistant.io/integrations/timer/), you can work both values out from the timer instead of writing timestamps:
+
+```yaml
+when: "{{ as_timestamp(state_attr('timer.workout', 'finishes_at')) | int }}"
+timer_start: "{{ (as_timestamp(state_attr('timer.workout', 'finishes_at')) - 1200) | int }}"
+```
+
+Older app versions ignore `timer_start` and draw the bar as before.
 
 #### Ordering multiple activities
 
