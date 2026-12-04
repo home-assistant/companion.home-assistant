@@ -87,6 +87,16 @@ The Thermostat tile displays the current temperature of a selected climate entit
 
 <span class='beta'>BETA</span> The enhanced thermostat controls described below are available in beta.
 
+#### Refreshing the tile
+
+The current temperature, surrounded by circular arrows, also serves as a refresh button. Tap it to request an update from Home Assistant.
+
+Wear OS limits how frequently tiles can refresh, so displayed values may temporarily differ from the current state in Home Assistant.
+
+When adjusting a target temperature, the tile obtains the current entity state and can use the result of a recent adjustment for subsequent taps while the thermostat reports the new value.
+
+For more information about automatic refresh intervals and platform limitations, see the "About tile refreshes" note above.
+
 #### Adjusting the temperature
 
 Use the minus and plus buttons to decrease or increase the target temperature by the configured temperature step. The tile uses the temperature step reported by the climate entity when available.
@@ -140,10 +150,6 @@ The selection borders are also visible on small displays.
 <img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-heat-selected.png" alt="Small thermostat tile with only the heating target selected" width="220" /> <img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-cool-selected.png" alt="Small thermostat tile with only the cooling target selected" width="220" /> <img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-both-selected.png" alt="Small thermostat tile with both targets selected" width="220" />
 
 *Heating, cooling and both targets selected, from left to right, on a simulated small round display.*
-
-#### Refreshing the tile
-
-Tap the current temperature and its surrounding refresh arrows to request an update. Wear OS limits how frequently tiles can refresh, so displayed values may temporarily differ from the current state in Home Assistant. When changing a target temperature, the tile obtains the current entity state and can use the result of a recent adjustment for subsequent taps while the thermostat reports the new value. See the note about tile refreshes above.
 
 ## Complications
 
