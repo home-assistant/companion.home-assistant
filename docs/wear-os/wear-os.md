@@ -91,6 +91,10 @@ The Thermostat tile displays the current temperature of a selected climate entit
 
 Use the minus and plus buttons to decrease or increase the target temperature by the configured temperature step. The tile uses the temperature step reported by the climate entity when available.
 
+<img src="/assets/wear-os/thermostat/power-hidden-heat.png" alt="Heat mode with heating activity" width="200" /> <img src="/assets/wear-os/thermostat/power-hidden-cool.png" alt="Cool mode with fan activity" width="200" /> <img src="/assets/wear-os/thermostat/power-hidden-off.png" alt="Off mode" width="200" />
+
+*Heat, Cool and Off modes, from left to right, on a physical watch.*
+
 In Heat/Cool mode, if the entity supports a target temperature range, the heating and cooling targets are displayed separately. Tap either target to toggle its selection. The highlighted targets determine which temperatures the minus and plus buttons adjust:
 
 - Heating selected: adjust only the lower (heating) target.
@@ -99,9 +103,13 @@ In Heat/Cool mode, if the entity supports a target temperature range, the heatin
 
 Range adjustments respect the temperature limits reported by the entity and prevent the heating and cooling targets from crossing.
 
-<img src="/assets/wear-os/thermostat/power-hidden-heat-cool-neither.png" alt="Heat/Cool thermostat tile with neither temperature target selected" width="180" /> <img src="/assets/wear-os/thermostat/power-hidden-heat-cool-heat.png" alt="Heat/Cool thermostat tile with only the heating target selected" width="180" />
+<img src="/assets/wear-os/thermostat/power-hidden-heat-cool-neither.png" alt="Heat/Cool thermostat tile with neither temperature target selected" width="220" /> <img src="/assets/wear-os/thermostat/power-hidden-heat-cool-heat.png" alt="Heat/Cool thermostat tile with only the heating target selected" width="220" />
 
 *Neither target selected (left) and only the heating target selected (right).*
+
+<img src="/assets/wear-os/thermostat/power-hidden-heat-cool-cool.png" alt="Heat/Cool with only the cooling target selected" width="220" /> <img src="/assets/wear-os/thermostat/power-hidden-heat-cool-both.png" alt="Heat/Cool with both targets selected" width="220" />
+
+*Only the cooling target selected (left) and both targets selected (right).*
 
 #### Changing the HVAC mode
 
@@ -109,7 +117,11 @@ Tap the mode button to open the HVAC mode menu when the selected entity supports
 
 Only modes reported by the climate entity are offered. These can include Heat, Cool, Heat/Cool, Off, Auto, Dry and Fan Only. The availability of a mode depends on the climate entity, not the size of the watch. The tile may display Pending while it waits for the requested mode to be reported by Home Assistant; temperature adjustments are disabled during this transition.
 
-<img src="/assets/wear-os/thermostat/thermostat-small-mode-menu-page1.png" alt="First HVAC mode menu page with Heat, Cool, Heat/Cool and Off" width="180" /> <img src="/assets/wear-os/thermostat/thermostat-small-mode-menu-page2.png" alt="Second HVAC mode menu page with Auto, Dry and Fan Only" width="180" />
+<img src="/assets/wear-os/thermostat/thermostat-hvac-mode-picker.png" alt="HVAC mode menu on a physical watch showing four supported modes" width="220" />
+
+*HVAC mode menu on a physical watch with four supported modes.*
+
+<img src="/assets/wear-os/thermostat/thermostat-small-mode-menu-page1.png" alt="First HVAC mode menu page with Heat, Cool, Heat/Cool and Off" width="220" /> <img src="/assets/wear-os/thermostat/thermostat-small-mode-menu-page2.png" alt="Second HVAC mode menu page with Auto, Dry and Fan Only" width="220" />
 
 *Example of all seven HVAC modes on a small round display using simulated thermostat data. Your thermostat may support fewer modes.*
 
@@ -119,7 +131,7 @@ The separate power button can be shown or hidden in the tile settings. When show
 
 On displays where the smaller screen dimension is 192 dp or less, the thermostat name is automatically hidden to leave space for the controls. On larger displays, the tile follows the configured name visibility setting.
 
-<img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-power-visible.png" alt="Small thermostat tile with power button visible and entity name hidden" width="180" /> <img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-power-hidden.png" alt="Small thermostat tile with power button and entity name hidden" width="180" />
+<img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-power-visible.png" alt="Small thermostat tile with power button visible and entity name hidden" width="220" /> <img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-power-hidden.png" alt="Small thermostat tile with power button and entity name hidden" width="220" />
 
 *Small round display (192 dp), with the optional power button shown (left) and hidden (right), using simulated thermostat data.*
 
