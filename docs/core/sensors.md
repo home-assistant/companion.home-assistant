@@ -758,14 +758,14 @@ On a foldable device, these sensors report the position of the hinge. On a devic
 
 ![Android](/assets/android.svg) <span class="beta">BETA</span> On Android 11 and later, the `sensor.hinge_status` sensor updates as soon as the device is folded or unfolded, even when the app is in the background. It uses the [WindowInfoTracker API](https://developer.android.com/reference/androidx/window/layout/WindowInfoTracker).
 
-![iOS](/assets/iOS.svg)The `sensor.hinge_angle` sensor reports how far the device is open, in degrees, rounded to one decimal place. Its `status` attribute holds the current state of `sensor.hinge_status`.
-
 The `sensor.hinge_status` sensor reports how far open the system considers the device. Possible states:
 
 - `closed`: the device is folded shut.
 - `partially_open`: the device is open, but not as far as it goes.
 - `fully_open`: the device is open as far as it goes.
 - ![iOS](/assets/iOS.svg)`unknown`: the system cannot tell how far the hinge is open.
+
+![iOS](/assets/iOS.svg)The `sensor.hinge_angle` sensor reports how far the device is open, in degrees, rounded to one decimal place. Its `status` attribute holds the current state of `sensor.hinge_status`.
 
 ![iOS](/assets/iOS.svg)The `angle` attribute of `sensor.hinge_status` holds the current angle in degrees. To also know how the device is being held, such as upright like a book or on its side like a laptop, use the [Pose sensor](#pose-sensor).
 
