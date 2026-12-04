@@ -705,7 +705,7 @@ These sensors will reflect health and fitness data stored by other apps on your 
 
 | Sensor | Unit | Description |
 | --------- | ---- | --------- |
-| `health_connect_active_calories_burned` | kilocalories | The last estimate for number of active calories burned, excluding basal metabolic rate (BMR). |
+| `health_connect_active_calories_burned` | kilocalories | The last estimate for number of active calories burned, excluding basal metabolic rate (BMR). For the daily total, see `health_connect_total_active_calories_burned` below. |
 | `health_connect_basal_body_temperature` | celsus | The last recorded basal body temperature. |
 | `health_connect_basal_metabolic_rate` | kilocalories per day | The last recorded basal metabolic rate. |
 | `health_connect_blood_glucose` | milligrams per deciliter | The last recorded blood glucose reading. |
@@ -738,6 +738,7 @@ These sensors will reflect health and fitness data stored by other apps on your 
 | `health_connect_sleep_unspecified_duration` | minutes | The amount of sleeping time without a more specific sleep stage in the last recorded sleep session. |
 | `health_connect_sleep_unknown_duration` | minutes | The amount of time with an unknown sleep stage in the last recorded sleep session. |
 | `health_connect_systolic_blood_pressure` | millimeters of Mercury | The last recorded systolic blood pressure. |
+| `health_connect_total_active_calories_burned` | kilocalories | <span class='beta'>BETA</span> Total amount of active calories burned since midnight, excluding basal metabolic rate (BMR). For the last activity\'s active calories, see `health_connect_active_calories_burned` above. |
 | `health_connect_total_calories_burned` | kilocalories | Total amount of calories burned since midnight, including active & basal energy burned (BMR). |
 | `health_connect_vo2_max` | milliliters per minute per kilogram | The last recorded VO2 max score. |
 | `health_connect_weight` | grams | The last recorded weight. |
