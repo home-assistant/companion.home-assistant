@@ -450,10 +450,26 @@ action:
         progress_bar_direction: increasing
 ```
 
-To update the text and keep the bar where it is, send the same `when` and `timer_start` again:
+To update the text and keep the bar where it is, send the same `when` and `timer_start` again. `now()` gives a new value every time, so work both values out once and reuse them. This script starts the workout, then updates it 10 minutes later with the bar still half full:
 
 ```yaml
-action:
+sequence:
+  - variables:
+      workout_start: "{{ now().timestamp() | int }}"
+      workout_end: "{{ (now().timestamp() + 1200) | int }}"
+  - action: notify.mobile_app_<your_device_id_here>
+    data:
+      title: "Workout"
+      message: "Session in progress"
+      data:
+        tag: workout
+        live_update: true
+        chronometer: true
+        when: "{{ workout_end }}"
+        timer_start: "{{ workout_start }}"
+        progress_bar_direction: increasing
+  - delay:
+      minutes: 10
   - action: notify.mobile_app_<your_device_id_here>
     data:
       title: "Workout"
@@ -462,8 +478,8 @@ action:
         tag: workout
         live_update: true
         chronometer: true
-        when: 1796408400
-        timer_start: 1796407200
+        when: "{{ workout_end }}"
+        timer_start: "{{ workout_start }}"
         progress_bar_direction: increasing
 ```
 
