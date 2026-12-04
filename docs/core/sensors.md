@@ -38,26 +38,39 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 
 | Sensor | Attributes | Description |
 | --------- | --------- | ----------- |
+| `sensor.appearance` | None | <span class='beta'>BETA</span> Whether the device is in `light` or `dark` mode. Updates with the other sensors rather than as soon as it changes. Requires app version 2026.12.1 or later. |
 | `sensor.battery_level` | None | The current battery level of the device. |
 | `sensor.battery_state` | `Low Power Mode` | The current charging state (either `Charging`, `Not Charging`, or `Full`) of the device. |
 | `sensor.bssid` | None |  The MAC address of the wireless access point your phone is connected to. When off Wi-Fi, this sensor will report `Not Connected`. |
 | `sensor.connection_type` | iOS: `Cellular Technology`<br />macOS: `Name`, `Hardware Address` | The current data connection being used by the device. On macOS, this requires app version 2021.2 or later. |
+| `binary_sensor.expensive_network` | None | <span class='beta'>BETA</span> Whether the current network is one iOS considers expensive, such as cellular or a personal hotspot. Requires app version 2026.12.1 or later. |
 | `binary_sensor.focus` | None | Whether focus is currently enabled. Requires iOS-2021.10 or later, macOS 12 update later this year. Will not work if Home Assistant is in the "Allowed Notifications" list, see [interruption level](../notifications/basic.md#interruption-level) for more. |
 | `sensor.geocoded_location` | [See Below](#geocoded-location-sensor) | Calculated address based on GPS data. |
 | `sensor.last_update_trigger` | None | The cause of the last update of location and sensor data from the device to Home Assistant |
+| `sensor.local_ip_address` | `Interface`, `IPv6` | <span class='beta'>BETA</span> The device's IPv4 address on the current network, preferring Wi-Fi, then cellular. Requires app version 2026.12.1 or later. |
+| `sensor.locale` | `Language`, `Region`, `Uses Metric System` | <span class='beta'>BETA</span> The device's language and region setting, for example `pt_BR`. Requires app version 2026.12.1 or later. |
+| `binary_sensor.low_data_mode` | None | <span class='beta'>BETA</span> Whether **Low Data Mode** is turned on for the current network. Requires app version 2026.12.1 or later. |
+| `sensor.next_calendar_event` | `Title`, `End`, `In Progress`, `Location`, `Calendar` | <span class='beta'>BETA</span> The start time of the next timed event in your calendars over the next 7 days, or of the event under way. All-day events are left out. Requires calendar access. Requires app version 2026.12.1 or later. |
 | `sensor.ssid` | None | The human-readable name of the Wi-Fi network the device is currently connected to. When off Wi-Fi, this sensor will report `Not Connected`. |
 | `sensor.storage` | [See Below](#storage-sensor) | The amount of total and available storage on your device. |
+| `sensor.thermal_state` | None | <span class='beta'>BETA</span> How hot the device is running, as rated by iOS: `nominal`, `fair`, `serious`, or `critical`. Requires app version 2026.12.1 or later. |
+| `sensor.time_zone` | `UTC Offset`, `Abbreviation`, `Daylight Saving Time` | <span class='beta'>BETA</span> The device's time zone, for example `Europe/Lisbon`. Requires app version 2026.12.1 or later. |
+| `binary_sensor.vpn` | None | <span class='beta'>BETA</span> Whether a VPN is connected. Requires app version 2026.12.1 or later. |
 
 ![iOS](/assets/iOS.svg)specific sensors
 
 | Sensor | Attributes | Description |
 | --------- | --------- | ----------- |
 | `sensor.activity` | `confidence`, `types` | The current activity type as computed by iOS. Requires motion permissions to be enabled. |
+| `binary_sensor.apple_watch` | `Watch App Installed`, `Reachable` | <span class='beta'>BETA</span> Whether an Apple Watch is paired with the iPhone. `Reachable` is whether the watch app can be reached right now. Requires app version 2026.12.1 or later. |
 | `sensor.app_version` | None | The current **Home Assistant companion App for iOS** app version. |
 | [Apple Health sensors](#apple-health-sensors) | None | Health and fitness data stored in Apple Health, such as steps, heart rate, and weight. |
+| `sensor.audio_output_device` | `Is Bluetooth` | <span class='beta'>BETA</span> The name of the device audio is playing on, such as your headphones or your car. Requires app version 2026.12.1 or later. |
 | `sensor.average_active_pace` | None | The averaged pace calculated by iOS from pedometer data. Units: meters per second, m/s |
 | `binary_sensor.camera_motion` | [See Below](#camera-motion-sensor) | Motion detected by the device's front camera.  |
+| `binary_sensor.carplay` | None | <span class='beta'>BETA</span> Whether the iPhone is connected to CarPlay. Requires app version 2026.12.1 or later. |
 | `sensor.camera_stream` | [See Below](#camera-stream-sensor) | Status of the camera stream, which serves the front camera as an MJPEG camera on your local network.  |
+| `binary_sensor.device_locked` | None | <span class='beta'>BETA</span> Whether the device is locked. Only works when a passcode is set, and follows the lock a few seconds after the screen locks. Requires app version 2026.12.1 or later. |
 | `sensor.distance` | None | The estimated distance walked by the user since midnight local time. Units: meters, m |
 | `sensor.floors_ascended` | None | The approximate number of floors ascended by walking since midnight local time. |
 | `sensor.floors_descended` | None | The approximate number of floors descended by walking. Since |
@@ -65,12 +78,17 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.hinge_status` | None | Whether a folding iPhone is closed, partially open, or fully open. Only updates while the app is open. [See Below](#hinge-sensors) |
 | [Kiosk sensors](#kiosk-sensors) | None | Sensors added by [Kiosk mode](../integrations/ios-kiosk-mode.md) that report the state of the kiosk device. |
 | `sensor.location_permission` | None | The current location permission that was selected by the user. The permission can be set via the location permission popup or modified in the iOS settings. |
+| `sensor.now_playing` | `Title`, `Artist`, `Album`, `Duration` | <span class='beta'>BETA</span> Whether the **Music** app is `playing`, `paused`, or `stopped`, and what it plays. iOS does not let apps see what other apps play. Requires **Media & Apple Music** access. Requires app version 2026.12.1 or later. |
+| `sensor.phone_call` | `Calls` | <span class='beta'>BETA</span> The state of calls on the device: `idle`, `ringing`, `dialing`, `active`, or `on_hold`. Includes calls in apps that report them to iOS, such as FaceTime. Requires app version 2026.12.1 or later. |
 | `sensor.pose` | None | How a folding iPhone is being held. Only updates while the app is open. [See Below](#pose-sensor) |
+| `sensor.screen_orientation` | None | <span class='beta'>BETA</span> Whether the app is shown in `portrait`, `portrait_upside_down`, `landscape_left`, or `landscape_right`. Only updates while the app is open. Requires app version 2026.12.1 or later. |
 | `sensor.sim_1` | [See Below](#cellular-provider-sensor) | Name of your cellular provider. |
 | `sensor.sim_2` | [See Below](#cellular-provider-sensor) | Name of your cellular provider. |
 | `sensor.steps` | None | The number of steps taken by the user. |
 | `sensor.watch_battery_level` | None | The battery level of 1 paired Apple Watch. Requires any Home Assistant complication installed on your watch face. |
 | `sensor.watch_battery_state` | None | The current charging state (either Charging, Not Charging, or Full) of 1 paired Apple Watch. Requires any Home Assistant complication installed on your watch face. |
+
+Sensors marked <span class='beta'>BETA</span> are Labs sensors, available in TestFlight builds of the app. They are marked **Labs** in the sensor list.
 
 ![macOS](/assets/macOS.svg)specific sensors
 
@@ -308,6 +326,8 @@ A sensor reports `unavailable` when Apple Health has no data for it within its w
 | `sensor.flights_climbed` | floors | Total flights of stairs climbed since midnight. |
 | `sensor.exercise_time` | minutes | Total exercise minutes since midnight, as calculated by Apple Health. |
 | `sensor.vo2_max` | milliliters per kilogram per minute | The last recorded VO2 max, which estimates your cardio fitness. Uses the last 365 days. |
+| `sensor.walking_steadiness` | percent | <span class='beta'>BETA</span> The last walking steadiness estimate, which iOS works out about once a week from how you walk. Uses the last 14 days. Requires app version 2026.12.1 or later. |
+| `sensor.time_in_daylight` | minutes | <span class='beta'>BETA</span> Time spent in daylight since midnight. Requires an Apple Watch. Requires app version 2026.12.1 or later. |
 | `sensor.move_goal` | kilocalories | <span class='beta'>BETA</span> The daily Move goal of the Fitness app's Move ring. Requires app version 2026.11.0 or later. |
 | `sensor.exercise_goal` | minutes | <span class='beta'>BETA</span> The daily Exercise goal of the Fitness app's Exercise ring. Requires an Apple Watch and app version 2026.11.0 or later. |
 | `sensor.stand_hours` | hours | <span class='beta'>BETA</span> Hours since midnight with at least one minute of standing, as counted by the Fitness app's Stand ring, or of rolling for the Roll ring in wheelchair mode. Requires an Apple Watch and app version 2026.11.0 or later. |
@@ -332,6 +352,20 @@ A sensor reports `unavailable` when Apple Health has no data for it within its w
 | `sensor.heart_rate_variability` | milliseconds | The last recorded heart rate variability. Uses the last 7 days. |
 | `sensor.blood_pressure_systolic` | millimeters of mercury | The last recorded systolic blood pressure, which is the higher of the two numbers. Uses the last 30 days. |
 | `sensor.blood_pressure_diastolic` | millimeters of mercury | The last recorded diastolic blood pressure, which is the lower of the two numbers. Uses the last 30 days. |
+
+### Hearing sensor list
+
+| Sensor | Unit | Description |
+| --------- | ---- | --------- |
+| `sensor.environmental_sound_level` | decibels | <span class='beta'>BETA</span> The last recorded sound level around you. Uses the last 24 hours. Requires an Apple Watch. Requires app version 2026.12.1 or later. |
+| `sensor.headphone_audio_level` | decibels | <span class='beta'>BETA</span> The last recorded headphone audio level. Uses the last 24 hours. Requires app version 2026.12.1 or later. |
+
+### Mindfulness sensor list
+
+| Sensor | Unit | Description |
+| --------- | ---- | --------- |
+| `sensor.mindful_minutes` | minutes | <span class='beta'>BETA</span> Total mindful minutes since midnight, such as Mindfulness sessions on Apple Watch. Requires app version 2026.12.1 or later. |
+| `sensor.state_of_mind` | None | <span class='beta'>BETA</span> How pleasant the last emotion or mood you logged in the last 24 hours was, from `-1` for very unpleasant to `1` for very pleasant. Requires app version 2026.12.1 or later. |
 
 ### Nutrition sensor list
 
@@ -368,6 +402,8 @@ Apple Watch records sleep stages but not time in bed, so `sensor.in_bed` reports
 | `sensor.body_temperature` | degrees Celsius | The last recorded body temperature. Uses the last 7 days. |
 | `sensor.basal_body_temperature` | degrees Celsius | The last recorded basal body temperature, which is your temperature at rest. Uses the last 7 days. |
 | `sensor.blood_glucose` | milligrams per deciliter | The last recorded blood glucose reading. Uses the last 24 hours. |
+| `sensor.falls` | falls | <span class='beta'>BETA</span> Falls detected since midnight. Requires an Apple Watch with Fall Detection turned on. Requires app version 2026.12.1 or later. |
+| `sensor.sleeping_wrist_temperature` | degrees Celsius | <span class='beta'>BETA</span> The last wrist temperature recorded while you slept. Uses the last 2 days. Requires an Apple Watch. Requires app version 2026.12.1 or later. |
 
 ## Audio sensors
 ![Android](/assets/android.svg) <br />
