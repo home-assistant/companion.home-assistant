@@ -765,9 +765,7 @@ The `sensor.hinge_status` sensor reports how far open the system considers the d
 - `fully_open`: the device is open as far as it goes.
 - ![iOS](/assets/iOS.svg)`unknown`: the system cannot tell how far the hinge is open.
 
-![iOS](/assets/iOS.svg)The `sensor.hinge_angle` sensor reports how far the device is open, in degrees, rounded to one decimal place. Its `status` attribute holds the current state of `sensor.hinge_status`.
-
-![iOS](/assets/iOS.svg)The `angle` attribute of `sensor.hinge_status` holds the current angle in degrees. To also know how the device is being held, such as upright like a book or on its side like a laptop, use the [Pose sensor](#pose-sensor).
+![iOS](/assets/iOS.svg)The `sensor.hinge_angle` sensor reports how far the device is open, in degrees, rounded to one decimal place. Its `status` attribute holds the current state of `sensor.hinge_status`. To also know how the device is being held, such as upright like a book or on its side like a laptop, use the [Pose sensor](#pose-sensor).
 
 ## Interactive sensor
 ![Android](/assets/android.svg) This sensors state will reflect if the device is in an interactive state. This is typically when the screen comes on and off but may vary from device to device. This sensor will update as soon state changes are detected, data is provided by [PowerManager](https://developer.android.com/reference/android/os/PowerManager.html).
