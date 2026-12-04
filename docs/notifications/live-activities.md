@@ -469,12 +469,16 @@ action:
 
 To start the bar over without changing the end time, send a new `timer_start`, such as `"{{ now().timestamp() | int }}"`.
 
-With a [timer helper](https://www.home-assistant.io/integrations/timer/), you can work both values out from the timer instead of writing timestamps:
+With a [timer helper](https://www.home-assistant.io/integrations/timer/), you can work both values out from the timer instead of writing timestamps. The start is the end minus the timer's duration, so this works for a timer of any length:
 
 ```yaml
 when: "{{ as_timestamp(state_attr('timer.workout', 'finishes_at')) | int }}"
-timer_start: "{{ (as_timestamp(state_attr('timer.workout', 'finishes_at')) - 1200) | int }}"
+timer_start: >-
+  {{ (as_timestamp(state_attr('timer.workout', 'finishes_at'))
+      - as_timedelta(state_attr('timer.workout', 'duration')).total_seconds()) | int }}
 ```
+
+If you pause and resume the timer, `finishes_at` moves later, so the bar's start moves with it and the bar keeps showing how much of the timer's duration has run.
 
 Older app versions ignore `timer_start` and draw the bar as before.
 
