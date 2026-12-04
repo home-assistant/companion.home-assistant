@@ -89,13 +89,7 @@ The Thermostat tile displays the current temperature of a selected climate entit
 
 #### Refreshing the tile
 
-The current temperature, surrounded by circular arrows, also serves as a refresh button. Tap it to request an update from Home Assistant.
-
-Wear OS limits how frequently tiles can refresh, so displayed values may temporarily differ from the current state in Home Assistant.
-
-When adjusting a target temperature, the tile obtains the current entity state and can use the result of a recent adjustment for subsequent taps while the thermostat reports the new value.
-
-For more information about automatic refresh intervals and platform limitations, see the "About tile refreshes" note above.
+The current temperature, surrounded by circular arrows, also serves as a refresh button. Tap it to request an update from Home Assistant. Wear OS limits how frequently tiles can refresh, so displayed values may temporarily differ from the current state in Home Assistant. When adjusting a target temperature, the tile obtains the current entity state and can use the result of a recent adjustment for subsequent taps while the thermostat reports the new value. For more information about automatic refresh intervals and platform limitations, see the "About tile refreshes" note above.
 
 #### Adjusting the temperature
 
