@@ -41,6 +41,7 @@ module.exports = {
     'Integrations': [
       'integrations/integrations',
       'integrations/android-device-controls',
+      'integrations/android-media-controls',
       'integrations/android-home-app-launcher',
       'integrations/android-quick-settings',
       'integrations/android-shortcuts',
@@ -72,7 +73,10 @@ module.exports = {
     ],
     'CarPlay': [
       'carplay/carplay',
-      'carplay/assist'
+      'carplay/configuration',
+      'carplay/controls',
+      'carplay/assist',
+      'carplay/troubleshooting'
     ],
     'macOS': [
       'macos/toolbar'

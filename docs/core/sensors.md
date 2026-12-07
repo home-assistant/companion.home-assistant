@@ -61,8 +61,11 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.distance` | None | The estimated distance walked by the user since midnight local time. Units: meters, m |
 | `sensor.floors_ascended` | None | The approximate number of floors ascended by walking since midnight local time. |
 | `sensor.floors_descended` | None | The approximate number of floors descended by walking. Since |
+| `sensor.hinge_angle` | None | How far a folding iPhone is open, in degrees, rounded to one decimal place. Only updates while the app is open. |
+| `sensor.hinge_status` | None | Whether a folding iPhone is closed, partially open, or fully open. Only updates while the app is open. [See Below](#hinge-sensors) |
 | [Kiosk sensors](#kiosk-sensors) | None | Sensors added by [Kiosk mode](../integrations/ios-kiosk-mode.md) that report the state of the kiosk device. |
 | `sensor.location_permission` | None | The current location permission that was selected by the user. The permission can be set via the location permission popup or modified in the iOS settings. |
+| `sensor.pose` | None | How a folding iPhone is being held. Only updates while the app is open. [See Below](#pose-sensor) |
 | `sensor.sim_1` | [See Below](#cellular-provider-sensor) | Name of your cellular provider. |
 | `sensor.sim_2` | [See Below](#cellular-provider-sensor) | Name of your cellular provider. |
 | `sensor.steps` | None | The number of steps taken by the user. |
@@ -129,6 +132,7 @@ You can change the frequency of sensor updates by navigating to [Settings](https
 | [Health Connect Sensors](#health-connect-sensors) | Varies | Health and fitness data stored by other apps on your device in Health Connect. |
 | `binary_sensor.high_accuracy_mode` | None | The state of high accuracy mode on the device. |
 | `sensor.high_accuracy_update_interval` | None | The update interval for high accuracy mode on the device. |
+| `sensor.hinge_status` | None | <span class='beta'>BETA</span> Whether a foldable device is closed, partially open, or fully open. [See Below](#hinge-sensors) |
 | [Keyguard Sensors](#keyguard-sensors) | None | Sensors that represent various states about the device being locked or secured. |
 | `sensor.last_reboot` | [See Below](#last-reboot-sensor) | The timestamp of the device's last reboot. |
 | `sensor.last_update` | None | The state will reflect the intent that caused the last update to get sent. |
@@ -371,7 +375,7 @@ These sensors use the [AudioManager API](https://developer.android.com/reference
 
 | Sensor | Attributes | Description |
 | --------- | --------- | --------- |
-| `audio_mode` | None | The current audio mode of the device can be either: `normal`, `ringing` (identical to [phone sensor](#phone-state-sensor)), `call_redirect`, `communication_redirect`, `in_call`, `in_communication`, `assistant_conversation` (<span class="beta">BETA</span>), or `unknown`. This sensor will update during the normal interval. |
+| `audio_mode` | None | The current audio mode of the device can be either: `normal`, `ringing` (identical to [phone sensor](#phone-state-sensor)), `call_redirect`, `communication_redirect`, `in_call`, `in_communication`, `assistant_conversation`, or `unknown`. This sensor will update during the normal interval. |
 | `is_headphones` | None | Boolean value if headsets or headphones are plugged in, will update as soon as the device detects the change. |
 | `is_mic_muted` | None | Boolean value if the microphone is currently muted, Android 10+ will update as this value changes. |
 | `is_music_active` | None | Boolean value if the device is actively playing music, this sensor will update during the normal interval. |
@@ -386,7 +390,7 @@ The current device volume level for the given volume streams (`volume_level_*`).
 Possible volume streams are:
 * `accessibility`
 * `alarm`
-* `assistant` <span class="beta">BETA</span> (Android 17+)
+* `assistant` (Android 17+)
 * `call`
 * `dtmf`
 * `music`
@@ -631,7 +635,7 @@ This sensor uses the [Dynamic Colors API](https://developer.android.com/referenc
 
 This sensor's state will be a hexadecimal color value for the accent color used in the current device theme. An attribute also exists for `rgb_color` in case you wanted to use this color in an automation for the [`light.turn_on`](https://www.home-assistant.io/integrations/light/#service-lightturn_on) service call.
 
-### Tonal palette sensor (<span class='beta'>BETA</span>)
+### Tonal palette sensor
 
 This sensor's state will be the name of the tonal palette used for generating the current device theme. Expected values are:
 
@@ -723,16 +727,16 @@ These sensors will reflect health and fitness data stored by other apps on your 
 | `health_connect_respiratory_rate` | breaths per minute | The last recorded respiratory rate. |
 | `health_connect_resting_heart_rate` | beats per minute | The last recorded resting heart rate. |
 | `health_connect_sleep_duration` | minutes | The last recorded sleep duration. |
-| `health_connect_sleep_start` | timestamp | <span class='beta'>BETA</span> The start time of the last recorded sleep session. |
-| `health_connect_sleep_end` | timestamp | <span class='beta'>BETA</span> The end time of the last recorded sleep session. |
-| `health_connect_sleep_light_duration` | minutes | <span class='beta'>BETA</span> The amount of light sleep in the last recorded sleep session. |
-| `health_connect_sleep_deep_duration` | minutes | <span class='beta'>BETA</span> The amount of deep sleep in the last recorded sleep session. |
-| `health_connect_sleep_rem_duration` | minutes | <span class='beta'>BETA</span> The amount of rapid eye movement (REM) sleep in the last recorded sleep session. |
-| `health_connect_sleep_awake_duration` | minutes | <span class='beta'>BETA</span> The amount of awake time in the last recorded sleep session. |
-| `health_connect_sleep_awake_in_bed_duration` | minutes | <span class='beta'>BETA</span> The amount of awake-in-bed time in the last recorded sleep session. |
-| `health_connect_sleep_out_of_bed_duration` | minutes | <span class='beta'>BETA</span> The amount of out-of-bed time in the last recorded sleep session. |
-| `health_connect_sleep_unspecified_duration` | minutes | <span class='beta'>BETA</span> The amount of sleeping time without a more specific sleep stage in the last recorded sleep session. |
-| `health_connect_sleep_unknown_duration` | minutes | <span class='beta'>BETA</span> The amount of time with an unknown sleep stage in the last recorded sleep session. |
+| `health_connect_sleep_start` | timestamp | The start time of the last recorded sleep session. |
+| `health_connect_sleep_end` | timestamp | The end time of the last recorded sleep session. |
+| `health_connect_sleep_light_duration` | minutes | The amount of light sleep in the last recorded sleep session. |
+| `health_connect_sleep_deep_duration` | minutes | The amount of deep sleep in the last recorded sleep session. |
+| `health_connect_sleep_rem_duration` | minutes | The amount of rapid eye movement (REM) sleep in the last recorded sleep session. |
+| `health_connect_sleep_awake_duration` | minutes | The amount of awake time in the last recorded sleep session. |
+| `health_connect_sleep_awake_in_bed_duration` | minutes | The amount of awake-in-bed time in the last recorded sleep session. |
+| `health_connect_sleep_out_of_bed_duration` | minutes | The amount of out-of-bed time in the last recorded sleep session. |
+| `health_connect_sleep_unspecified_duration` | minutes | The amount of sleeping time without a more specific sleep stage in the last recorded sleep session. |
+| `health_connect_sleep_unknown_duration` | minutes | The amount of time with an unknown sleep stage in the last recorded sleep session. |
 | `health_connect_systolic_blood_pressure` | millimeters of Mercury | The last recorded systolic blood pressure. |
 | `health_connect_total_calories_burned` | kilocalories | Total amount of calories burned since midnight, including active & basal energy burned (BMR). |
 | `health_connect_vo2_max` | milliliters per minute per kilogram | The last recorded VO2 max score. |
@@ -746,6 +750,22 @@ The `health_connect_sleep_duration` sensor also provides a sleep stage timeline 
 
 ## High accuracy update interval
 ![Android](/assets/android.svg) This sensors state will reflect the update interval for the device in seconds for [high accuracy mode](location.md#high-accuracy-mode). This sensor will update as soon as the value changes either manually or by the [notification command](../notifications/commands.md#high-accuracy-mode).
+
+## Hinge sensors
+On a foldable device, these sensors report the position of the hinge. On a device that does not fold, they are not available.
+
+![iOS](/assets/iOS.svg)On a folding iPhone, the sensors only update while the app is open.
+
+![Android](/assets/android.svg) <span class="beta">BETA</span> On Android 11 and later, the `sensor.hinge_status` sensor updates as soon as the device is folded or unfolded, even when the app is in the background. It uses the [WindowInfoTracker API](https://developer.android.com/reference/androidx/window/layout/WindowInfoTracker).
+
+The `sensor.hinge_status` sensor reports how far open the system considers the device. Possible states:
+
+- `closed`: the device is folded shut.
+- `partially_open`: the device is open, but not as far as it goes.
+- `fully_open`: the device is open as far as it goes.
+- ![iOS](/assets/iOS.svg)`unknown`: the system cannot tell how far the hinge is open.
+
+![iOS](/assets/iOS.svg)To also know how the device is being held, such as upright like a book or on its side like a laptop, use the [Pose sensor](#pose-sensor).
 
 ## Interactive sensor
 ![Android](/assets/android.svg) This sensors state will reflect if the device is in an interactive state. This is typically when the screen comes on and off but may vary from device to device. This sensor will update as soon state changes are detected, data is provided by [PowerManager](https://developer.android.com/reference/android/os/PowerManager.html).
@@ -926,6 +946,22 @@ This sensor will only show up if a user explicitly grants the `Phone` permission
 ![Android](/assets/android.svg)<br />
 
 A sensor that represents the cellular signal strength in dBm provided by the SIM slot. Attributes will exist for signal quality and also Arbritary Strength Units. Due to power saving this data may not always be current. Data is provided by [TelephonyManager](https://developer.android.com/reference/android/telephony/TelephonyManager?hl=en).
+
+
+## Pose sensor
+![iOS](/assets/iOS.svg)<br />
+On a folding iPhone, this sensor reports how the device is being held, worked out from its hinge and orientation. It only updates while the app is open. Possible states:
+
+- `closed`: the device is folded shut.
+- `book`: partially open and held upright, like a book.
+- `laptop`: partially open on its side, with one half resting flat and the other upright.
+- <span class="beta">BETA</span> `tent`: partially open and standing on both edges with the hinge on top, however wide it is open.
+- `partially_open`: partially open in any other position.
+- <span class="beta">BETA</span> `flat_portrait`: fully open and held upright, with the screen taller than it is wide.
+- <span class="beta">BETA</span> `flat_landscape`: fully open and held upright, with the screen wider than it is tall.
+- `flat`: fully open and lying face up.
+- `flat_face_down`: fully open and lying face down.
+- `unknown`: the system cannot tell how far the hinge is open.
 
 
 ## Power save sensor
