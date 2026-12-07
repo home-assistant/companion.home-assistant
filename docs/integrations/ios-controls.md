@@ -6,7 +6,7 @@ id: ios-controls
 ![iOS](/assets/iOS.svg)<br />
 Controls are small buttons and switches that you can add to Control Center on your iPhone or iPad. With the Home Assistant controls, you can open the app, run a script, or turn a light on or off without unlocking your device or opening the app first.
 
-Controls require iOS 18 or later. You can also place them on the Lock Screen, or assign one to the Action button on iPhone models that have it.
+Controls require iOS 18 or later on iPhone, or iPadOS 18 or later on iPad. You can also place them on the Lock Screen, or assign one to the Action button on iPhone models that have it.
 
 ![Android](/assets/android.svg) On Android, use [Quick Settings tiles](android-quick-settings.md) and [device controls](android-device-controls.md) instead.
 
