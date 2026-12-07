@@ -23,7 +23,7 @@ Most controls let you change the icon and set a **Display Text** to replace the 
 
 ## Available controls
 
-### Open Home Assistant <span class='beta'>BETA</span>
+### Open Home Assistant
 
 The **Open Home Assistant** control opens the Home Assistant app. This control has no options. It is listed first in the **Home Assistant** section.
 
