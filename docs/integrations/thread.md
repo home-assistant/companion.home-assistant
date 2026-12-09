@@ -12,13 +12,11 @@ The ![Android](/assets/android.svg) Android app integrates with the Thread crede
 Credentials can be shared in both directions from the Thread configuration panel in Home Assistant (**Settings** > **Connectivity** > **Thread**):
 
 - **Send credentials to Home Assistant** reads your device's preferred Thread network credentials from Google Play services (after you consent) and adds them to Home Assistant. This allows Home Assistant to join the Thread network your device already uses, for example one created by a Google border router.
-- **Send credentials to phone** <span class='beta'>BETA</span> stores the Thread network credentials of your Home Assistant border router on your device. This requires app version 2026.11.3 or later. Whether these credentials become the device's _preferred_ network is decided by Android, not by the app. See [Sending credentials to your device](#sending-credentials-to-your-device).
-
-The app additionally offers **Settings** > **Companion app** > **Troubleshooting** > **Sync Thread credentials**, which reconciles the credentials between the device and Home Assistant automatically. The two actions in the Thread configuration panel replace it, and it is planned to be removed from the app.
+- **Send credentials to phone** <span class='beta'>BETA</span> stores the Thread network credentials of your Home Assistant border router on your device. Whether these credentials become the device's _preferred_ network is decided by Android, not by the app. See [Sending credentials to your device](#sending-credentials-to-your-device).
 
 ## Sending credentials to your device
 
-When you select **Send credentials to phone**, the app first checks what it can find out about the preferred network of your device, and asks you to confirm before it stores anything. All dialogs have a **Learn more** button that opens this page. Depending on the situation, the app tells you that:
+When you select **Send credentials to phone**, the app first checks what it can find out about the preferred network of your device, and asks you to confirm before it stores anything. Depending on the situation, the app tells you that:
 
 - The network already is the preferred network of your device. Nothing is changed.
 - Your device currently prefers another network that was added by the Home Assistant app. The credentials can still be stored, but the device will probably keep preferring the other network.
@@ -32,7 +30,6 @@ After the credentials are stored, the app checks again and reports whether the n
 Nothing is stored in these cases:
 
 - **This border router doesn't report an ID, so its Thread credentials can't be stored on this device.** Android stores Thread credentials per border router, identified by its border agent ID. Home Assistant doesn't know this ID for every third-party border router. A border router that is managed by Home Assistant always reports one.
-- **Thread credential management isn't supported on this version of the app.** The app can only manage Thread credentials in the full flavor, on Android 8.1 or later, and not on Android Automotive.
 
 ## How Android stores Thread credentials
 
