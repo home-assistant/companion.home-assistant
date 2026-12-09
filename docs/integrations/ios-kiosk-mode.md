@@ -132,7 +132,7 @@ The available commands are:
 | `kiosk_set_brightness` | Set the screen brightness. Requires `level`, a percentage from `0` to `100`. |
 | `kiosk_set_volume` | Set the system volume. Requires `volume`, a percentage from `0` to `100`. |
 | `kiosk_keep_screen_on` <span class='beta'>BETA</span> | Turn **Keep screen on** on, so the device no longer auto-locks. |
-| `kiosk_allow_screen_sleep` <span class='beta'>BETA</span> | Turn **Keep screen on** off. The screen does not switch off right away: the device follows its Auto-Lock setting again and sleeps once that time has passed without a touch. |
+| `kiosk_allow_screen_sleep` <span class='beta'>BETA</span> | Turn **Keep screen on** off. The screen does not switch off right away: the device follows its **Auto-Lock** setting again and sleeps once that time has passed without a touch. |
 | `kiosk_reload` | Reload the dashboard. |
 | `kiosk_default` | Return to the configured kiosk server and dashboard (or the server default when no dashboard is set). Useful to make sure the kiosk is back on its main dashboard after someone has navigated away. |
 
@@ -151,7 +151,23 @@ automation:
 
 ### Letting the screen sleep and waking it again <span class='beta'>BETA</span>
 
-iOS does not let an app switch the display off or on. To save power while nobody is around, send `kiosk_allow_screen_sleep` and let Auto-Lock put the display to sleep. A sleeping kiosk does not handle kiosk commands, so wake it with a regular notification first, then send `kiosk_keep_screen_on`:
+A kiosk that runs on its battery uses power for as long as the display is on, even behind a dark screensaver. iOS does not let an app switch the display off or on. What you can do is stop keeping the screen on while nobody is around, and let iOS put the display to sleep.
+
+Before you start, set up the device:
+
+1. In iOS **Settings** > **Display & Brightness** > **Auto-Lock**, pick how long the display stays on without a touch, for example **2 minutes**.
+2. In iOS **Settings** > **Accessibility** > **Guided Access**, turn on **Guided Access** and set **Display Auto-Lock** to **Default**.
+3. Open the Companion app and start a [Guided Access](https://support.apple.com/guide/ipad/guided-access-ipada16d1374/ipados) session.
+
+Guided Access keeps the device in the Companion app. With it, the display can sleep without the device locking, so the dashboard is back as soon as the display wakes. Without it, the device shows its lock screen after waking and someone has to unlock it.
+
+Then let Home Assistant control the display:
+
+1. To let the display sleep, send `kiosk_allow_screen_sleep`. The display turns off after the **Auto-Lock** time.
+2. To wake the display, send a regular notification. A notification that appears on screen wakes the display.
+3. To keep the display on again, send `kiosk_keep_screen_on` once the display is awake. Kiosk commands are only handled while the app is in the foreground, so send this after the wake-up notification, not instead of it.
+
+This example wakes the kiosk, keeps the screen on, and then removes the wake-up notification:
 
 ```yaml
 automation:
@@ -164,6 +180,7 @@ automation:
           message: "Waking up"
           data:
             tag: "kiosk_wake"
+      # Give the display a moment to wake. Adjust the delay to your device.
       - delay: "00:00:03"
       - action: notify.mobile_app_<your_device_id_here>
         data:
@@ -174,8 +191,6 @@ automation:
           data:
             tag: "kiosk_wake"
 ```
-
-For the app to be in front again after the display wakes, keep the device in [Guided Access](https://support.apple.com/guide/ipad/guided-access-ipada16d1374/ipados) with its display auto-lock option set to follow the system setting.
 
 These commands are only acted on when **Accept kiosk remote commands** is enabled in the kiosk settings (on by default). Turn it off on any device that should ignore remote kiosk commands. See [Notification Commands](../notifications/commands.md) for the full list of supported commands.
 
@@ -203,10 +218,10 @@ These commands are only acted on when **Accept kiosk remote commands** is enable
 - Make sure **Keep screen on** is on. While it is on, kiosk mode overrides the system Auto-Lock setting.
 - If the device is plugged in but still sleeping, check for any device management profiles or Screen Time limits that might be forcing the screen off.
 
-### The screen stays on although Keep screen on is off
+### The screen stays on although keep screen on is off
 
-- A dashboard that plays video keeps the display awake, whatever the kiosk settings say. This includes camera streams and dashboard add-ons that use the device's own camera.
-- Check the Auto-Lock time in iOS **Settings** > **Display & Brightness** > **Auto-Lock**. With _Never_, the screen stays on.
+- A dashboard that plays video keeps the display awake, even when **Keep screen on** is off. This includes camera streams and custom cards or integrations that use the device's own camera.
+- Check the time in iOS **Settings** > **Display & Brightness** > **Auto-Lock**. With **Never**, the screen stays on.
 
 ### I can't find the way back to the settings
 
