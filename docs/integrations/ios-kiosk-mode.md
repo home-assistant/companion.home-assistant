@@ -131,8 +131,7 @@ The available commands are:
 | `kiosk_hide_camera` | Hide the camera stream. |
 | `kiosk_set_brightness` | Set the screen brightness. Requires `level`, a percentage from `0` to `100`. |
 | `kiosk_set_volume` | Set the system volume. Requires `volume`, a percentage from `0` to `100`. |
-| `kiosk_keep_screen_on` | <span class='beta'>BETA</span> Turn **Keep screen on** on, so the device no longer auto-locks. |
-| `kiosk_allow_screen_sleep` | <span class='beta'>BETA</span> Turn **Keep screen on** off. The screen does not switch off right away: the device follows its **Auto-Lock** setting again and sleeps once that time has passed without a touch. |
+| `kiosk_set_keep_screen_on` | <span class='beta'>BETA</span> Turn **Keep screen on** on or off. Requires `enabled`, either `true` or `false`. With `false`, the screen does not switch off right away: the device follows its **Auto-Lock** setting again and sleeps once that time has passed without a touch. |
 | `kiosk_reload` | Reload the dashboard. |
 | `kiosk_default` | Return to the configured kiosk server and dashboard (or the server default when no dashboard is set). Useful to make sure the kiosk is back on its main dashboard after someone has navigated away. |
 
@@ -163,9 +162,9 @@ Guided Access keeps the device in the Companion app. With it, the display can sl
 
 Then let Home Assistant control the display:
 
-1. To let the display sleep, send `kiosk_allow_screen_sleep`. The display turns off after the **Auto-Lock** time.
+1. To let the display sleep, send `kiosk_set_keep_screen_on` with `enabled: false`. The display turns off after the **Auto-Lock** time.
 2. To wake the display, send a regular notification. A notification that appears on screen wakes the display.
-3. To keep the display on again, send `kiosk_keep_screen_on` once the display is awake. Kiosk commands are only handled while the app is in the foreground, so send this after the wake-up notification, not instead of it.
+3. To keep the display on again, send `kiosk_set_keep_screen_on` with `enabled: true` once the display is awake. Kiosk commands are only handled while the app is in the foreground, so send this after the wake-up notification, not instead of it.
 
 This example wakes the kiosk, keeps the screen on, and then removes the wake-up notification:
 
@@ -184,7 +183,9 @@ automation:
       - delay: "00:00:03"
       - action: notify.mobile_app_<your_device_id_here>
         data:
-          message: "kiosk_keep_screen_on"
+          message: "kiosk_set_keep_screen_on"
+          data:
+            enabled: true
       - action: notify.mobile_app_<your_device_id_here>
         data:
           message: "clear_notification"
