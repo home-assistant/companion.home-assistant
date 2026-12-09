@@ -131,8 +131,8 @@ The available commands are:
 | `kiosk_hide_camera` | Hide the camera stream. |
 | `kiosk_set_brightness` | Set the screen brightness. Requires `level`, a percentage from `0` to `100`. |
 | `kiosk_set_volume` | Set the system volume. Requires `volume`, a percentage from `0` to `100`. |
-| `kiosk_keep_screen_on` <span class='beta'>BETA</span> | Turn **Keep screen on** on, so the device no longer auto-locks. |
-| `kiosk_allow_screen_sleep` <span class='beta'>BETA</span> | Turn **Keep screen on** off. The screen does not switch off right away: the device follows its **Auto-Lock** setting again and sleeps once that time has passed without a touch. |
+| `kiosk_keep_screen_on` | <span class='beta'>BETA</span> Turn **Keep screen on** on, so the device no longer auto-locks. |
+| `kiosk_allow_screen_sleep` | <span class='beta'>BETA</span> Turn **Keep screen on** off. The screen does not switch off right away: the device follows its **Auto-Lock** setting again and sleeps once that time has passed without a touch. |
 | `kiosk_reload` | Reload the dashboard. |
 | `kiosk_default` | Return to the configured kiosk server and dashboard (or the server default when no dashboard is set). Useful to make sure the kiosk is back on its main dashboard after someone has navigated away. |
 
@@ -149,7 +149,7 @@ automation:
             entity_id: "camera.front_door"
 ```
 
-### Letting the screen sleep and waking it again <span class='beta'>BETA</span>
+### Letting the screen sleep and waking it again <span class='beta'>BETA</span> {#letting-the-screen-sleep-and-waking-it-again}
 
 A kiosk that runs on its battery uses power for as long as the display is on, even behind a dark screensaver. iOS does not let an app switch the display off or on. What you can do is stop keeping the screen on while nobody is around, and let iOS put the display to sleep.
 
