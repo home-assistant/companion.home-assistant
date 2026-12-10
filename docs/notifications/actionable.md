@@ -16,10 +16,6 @@ Some useful examples of actionable notifications:
 ![iOS](/assets/iOS.svg) If you have multiple servers connected to an iOS or mac app, the notification actions will be fired on the server that sent the notification.
 
 
-:::caution Version Compatibility
-Category-based notifications on iOS and macOS are deprecated. See the [migration guide](#migrating-from-categories) for more info on converting existing notifications.
-:::
-
 :::info Apple Watch
 Actions on watchOS require the Watch App to be installed. You can install it the system Watch app.
 :::
@@ -311,69 +307,6 @@ automation:
     action:
       ...
 ```
-
-## Migrating from Categories
-
-Starting in iOS version 2021.5, actions are specified inline with notifications. To migrate, do the following:
-
-1. Add the `actions` array to each notification. For example:
-
-```yaml
-# original
-action:
-  - action: notify.mobile_app_<your_device_id_here>
-    data:
-      message: "Something happened at home!"
-      data:
-        push:
-          category: "ALARM"
-        url:
-          _: "/lovelace/cameras" # if the notification itself is tapped
-          ALARM: "/lovelace/alarm" # if the 'ALARM' action is tapped
-# replacement
-action:
-  - action: notify.mobile_app_<your_device_id_here>
-    data:
-      message: "Something happened at home!"
-      data:
-        url: "/lovelace/cameras" # launched if no action is chosen
-        actions:
-          # for compatibility, the YAML definition of actions can be used
-          # for example, you may use `identifier` instead of `action`
-          - action: "ALARM"
-            title: "Sound Alarm"
-            destructive: true
-            uri: "/lovelace/alarm"
-          - action: "SILENCE"
-            title: "Silence Alarm"
-```
-
-2. Convert your event triggers to the new values
-
-```yaml
-# original
-automation:
-  - alias: "Sound the alarm iOS"
-    trigger:
-      - platform: event
-        event_type: ios.notification_action_fired
-        event_data:
-          actionName: "ALARM"
-    action:
-      ...
-# replacement
-automation:
-  - alias: "Sound the alarm iOS"
-    trigger:
-      - platform: event
-        event_type: mobile_app_notification_action
-        event_data:
-          action: "ALARM"
-    action:
-      ...
-```
-
-The above is the minimum necessary to migrate. You can also rewrite your automations to use `wait_for_trigger` like previous examples, though this is more work and not strictly necessary.
 
 ## Compatibility with different devices
 
