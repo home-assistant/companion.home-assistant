@@ -17,7 +17,7 @@ Some useful examples of actionable notifications:
 
 
 :::caution Version Compatibility
-Category-based notifications on iOS and macOS are deprecated. See the [migration guide](#migrating-from-categories) for more info on converting existing notifications.
+<span class='beta'>BETA</span> Category-based notifications on iOS and macOS are no longer supported. A notification that only names a `category` no longer shows that category's actions. See the [migration guide](#migrating-from-categories) to add the actions to each notification instead.
 :::
 
 :::info Apple Watch
