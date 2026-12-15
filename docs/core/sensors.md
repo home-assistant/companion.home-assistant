@@ -29,6 +29,8 @@ To stop sending all sensors to a server, go to **Settings** > **Companion app** 
 
 On iOS, sensors update in limited situations: when your location changes, periodically when the app is running in the foreground, when you pull-to-refresh the web view, in the background at a rate determined by iOS, and when performing an "Update Sensors" or via "Send Location" shortcut or push notification. When <a href="/docs/notifications/notification-local">Local Push</a> is enabled and available in ![iOS](/assets/iOS.svg) 2022.6 or later, periodic updates will also be performed.
 
+You can change how often the periodic update runs in **Companion App Settings** > **Sensors** > **Periodic Update**. New installs start at 15 minutes <span class='beta'>BETA</span>. Installs that already existed keep the interval they had, which is 5 minutes unless you changed it.
+
 On macOS, sensors update in the same situations as above as well as immediately when some sensors change.
 
 ### ![iOS](/assets/iOS.svg) From 2025.5
