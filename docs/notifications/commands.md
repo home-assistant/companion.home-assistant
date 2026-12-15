@@ -22,7 +22,7 @@ The Companion apps offer a lot of different notification options. In place of po
 | `kiosk_hide_camera` | Hides the full-screen camera. Only works while the app is open, [see below](#kiosk-mode-commands). |
 | `kiosk_set_brightness` | Sets the screen brightness (requires `level`). Only works while the app is open, [see below](#kiosk-mode-commands). |
 | `kiosk_set_volume` | Sets the system volume (requires `volume`). Only works while the app is open, [see below](#kiosk-mode-commands). |
-| `kiosk_set_keep_screen_on` | <span class='beta'>BETA</span> Turns **Keep screen on** on or off (requires `enabled`). Only works while the app is open, [see below](#kiosk-mode-commands). |
+| `kiosk_set_keep_screen_on` | Turns **Keep screen on** on or off (requires `enabled`). Only works while the app is open, [see below](#kiosk-mode-commands). |
 | `kiosk_reload` | Reloads the dashboard. Only works while the app is open, [see below](#kiosk-mode-commands). |
 | `kiosk_default` | Returns to the configured kiosk server and dashboard. Only works while the app is open, [see below](#kiosk-mode-commands). |
 
@@ -549,7 +549,7 @@ Kiosk commands are only handled while the Companion app is open and in the foreg
 | `kiosk_hide_camera` | Hide the camera stream. |
 | `kiosk_set_brightness` | Set the screen brightness. Requires `level`. |
 | `kiosk_set_volume` | Set the system volume. Requires `volume`. |
-| `kiosk_set_keep_screen_on` | <span class='beta'>BETA</span> Turn **Keep screen on** on or off. Requires `enabled`. |
+| `kiosk_set_keep_screen_on` | Turn **Keep screen on** on or off. Requires `enabled`. |
 | `kiosk_reload` | Reload the dashboard. |
 | `kiosk_default` | Return to the configured kiosk server and dashboard (or the server default when no dashboard is set). Useful to make sure the kiosk is back on its main dashboard after someone has navigated away. |
 
