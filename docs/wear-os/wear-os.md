@@ -57,7 +57,7 @@ The settings screen can be found at the bottom of the home screen. This is where
 * The Template tile shows a rendered template. The template can only be set from the Android companion app. Note: it is not possible to scroll in a tile, the template should fit on the watch screen.
 * The Camera tile shows a snapshot of the selected camera.
 * The Assist tile allows you to quickly [open Assist on your watch](https://www.home-assistant.io/voice_control/android/#assist-on-wear-os).
-* The Thermostat tile allows you to see and control the target temperature of a climate entity.
+* The Thermostat tile allows you to view and adjust the temperature and HVAC mode of a climate entity, depending on its capabilities.
  
 :::note About tile refreshes
 Wear OS limits how frequently apps can update tiles and how interactive they can be. For the camera, template and thermostat tiles you can choose a refresh interval which indicates to the system how often the tile should be refreshed.
@@ -82,7 +82,68 @@ You may use HTML to format the text displayed. The following tags are currently 
 * Using headers: `<h1>title</h1>`, `<h2>subtitle</h2>`, etc.
 
 ### Thermostat tile
-The thermostat tile can be used to change the target temperature of a climate entity up or down by the step size. Since tile refreshing is limited it can happen that the target temperature shown is no longer accurate. Therefor, if a user changes the temperature through the tile the current target temperature is always first refreshed. If a user changes the temperature multiple times quickly, each click changes the temperature relative to the result previous click instead of getting the target temperature from the server. This is done to counteract the delay in changing target temperature by some thermostats.
+
+The Thermostat tile displays the current temperature of a selected climate entity and, when available, its HVAC activity and target temperature. The controls depend on the capabilities of the selected entity.
+
+<span class='beta'>BETA</span> The enhanced thermostat controls described below are available in beta.
+
+#### Refreshing the tile
+
+The current temperature, surrounded by circular arrows, also serves as a refresh button. Tap it to request an update from Home Assistant. Wear OS limits how frequently tiles can refresh, so displayed values may temporarily differ from the current state in Home Assistant. When adjusting a target temperature, the tile obtains the current entity state and can use the result of a recent adjustment for subsequent taps while the thermostat reports the new value. For more information about automatic refresh intervals and platform limitations, see the "About tile refreshes" note above.
+
+#### Adjusting the temperature
+
+Use the minus and plus buttons to decrease or increase the target temperature by the configured temperature step. The tile uses the temperature step reported by the climate entity when available.
+
+<img src="/assets/wear-os/thermostat/power-hidden-heat.png" alt="Heat mode with idle HVAC activity" width="200" /> <img src="/assets/wear-os/thermostat/power-hidden-cool.png" alt="Cool mode with idle HVAC activity" width="200" /> <img src="/assets/wear-os/thermostat/power-hidden-off.png" alt="Off mode" width="200" />
+
+*Heat, Cool and Off modes, from left to right, on a physical watch.*
+
+In Heat/Cool mode, if the entity supports a target temperature range, the heating and cooling targets are displayed separately. Tap either target to toggle its selection. The selected targets are highlighted with colored outlines. The selected targets determine which temperatures the minus and plus buttons adjust:
+
+- Heating selected: adjust only the lower (heating) target.
+- Cooling selected: adjust only the upper (cooling) target.
+- Both or neither selected: move the entire temperature range while preserving the difference between the two targets.
+
+Range adjustments respect the temperature limits reported by the entity and prevent the heating and cooling targets from crossing.
+
+<img src="/assets/wear-os/thermostat/power-hidden-heat-cool-neither.png" alt="Heat/Cool thermostat tile with neither temperature target selected" width="220" /> <img src="/assets/wear-os/thermostat/power-hidden-heat-cool-heat.png" alt="Heat/Cool thermostat tile with only the heating target selected" width="220" />
+
+*Neither target selected (left) and only the heating target selected (right).*
+
+<img src="/assets/wear-os/thermostat/power-hidden-heat-cool-cool.png" alt="Heat/Cool with only the cooling target selected" width="220" /> <img src="/assets/wear-os/thermostat/power-hidden-heat-cool-both.png" alt="Heat/Cool with both targets selected" width="220" />
+
+*Only the cooling target selected (left) and both targets selected (right).*
+
+#### Changing the HVAC mode
+
+Tap the mode button to open the HVAC mode menu when the selected entity supports multiple modes. Select the desired mode or use Back to return without changing it. If there are more than four modes, use the arrow buttons to navigate between pages. The current mode is highlighted with an outline.
+
+Only modes reported by the climate entity are offered. These can include Heat, Cool, Heat/Cool, Off, Auto, Dry and Fan Only. The availability of a mode depends on the climate entity, not the size of the watch. The tile may display Pending while it waits for the requested mode to be reported by Home Assistant; temperature adjustments are disabled during this transition.
+
+<img src="/assets/wear-os/thermostat/thermostat-hvac-mode-picker.png" alt="HVAC mode menu on a physical watch showing four supported modes" width="220" />
+
+*HVAC mode menu on a physical watch with four supported modes.*
+
+<img src="/assets/wear-os/thermostat/thermostat-small-mode-menu-page1.png" alt="First HVAC mode menu page with Heat, Cool, Heat/Cool and Off" width="220" /> <img src="/assets/wear-os/thermostat/thermostat-small-mode-menu-page2.png" alt="Second HVAC mode menu page with Auto, Dry and Fan Only" width="220" />
+
+*Example of all seven HVAC modes on a small round display using simulated thermostat data. Heat/Cool is selected in the first example and Auto in the second. Your thermostat may support fewer modes.*
+
+#### Power control and small displays
+
+The separate power button can be shown or hidden in the tile settings. When shown, it provides a shortcut to turn the climate entity on or off. Hiding it does not remove Off from the HVAC mode menu if the entity supports that mode.
+
+On displays where the smaller screen dimension is 192 dp or less, the thermostat name is automatically hidden to leave space for the controls. On larger displays, the tile follows the configured name visibility setting.
+
+<img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-power-visible.png" alt="Small thermostat tile with power button visible and entity name hidden" width="220" /> <img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-power-hidden.png" alt="Small thermostat tile with power button and entity name hidden" width="220" />
+
+*Small round display (192 dp), with the optional power button shown (left) and hidden (right), using simulated thermostat data.*
+
+The selection borders are also visible on small displays.
+
+<img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-heat-selected.png" alt="Small thermostat tile with only the heating target selected" width="220" /> <img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-cool-selected.png" alt="Small thermostat tile with only the cooling target selected" width="220" /> <img src="/assets/wear-os/thermostat/thermostat-small-heat-cool-both-selected.png" alt="Small thermostat tile with both targets selected" width="220" />
+
+*Heating, cooling and both targets selected, from left to right, on a simulated small round display.*
 
 ## Complications
 
