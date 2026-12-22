@@ -21,9 +21,9 @@ The next time you open the app, you may see the preview while your dashboard loa
 
 ## What the app saves
 
-The app can show a preview for up to 24 hours. It can also reuse the start page and dashboard configuration for up to 6 hours. Home Assistant still checks access and sends the current configuration. You need a connection to see live data and control devices.
+The app can show a preview for up to 24 hours. Over HTTPS, it can also reuse the start page and dashboard configuration for up to 6 hours. Home Assistant still checks access and sends the current configuration. You need a connection to see live data and control devices.
 
-If your internal address uses HTTP, the app only reuses the saved page on a recognized home network when the host and port match your internal address. Allowing HTTP elsewhere in your [connection security settings](../getting_started/connection_security_level.mdx) doesn't extend this to other networks.
+If your internal address uses HTTP, the app loads the page from your server each time. It can save and display a preview only on a recognized home network when the host and port match your internal address. Allowing HTTP elsewhere in your [connection security settings](../getting_started/connection_security_level.mdx) doesn't extend this to other networks.
 
 ## Delete saved dashboards
 
