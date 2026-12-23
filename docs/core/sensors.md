@@ -132,7 +132,7 @@ You can change the frequency of sensor updates by navigating to [Settings](https
 | [Health Connect Sensors](#health-connect-sensors) | Varies | Health and fitness data stored by other apps on your device in Health Connect. |
 | `binary_sensor.high_accuracy_mode` | None | The state of high accuracy mode on the device. |
 | `sensor.high_accuracy_update_interval` | None | The update interval for high accuracy mode on the device. |
-| `sensor.hinge_status` | None | <span class='beta'>BETA</span> Whether a foldable device is closed, partially open, or fully open. [See Below](#hinge-sensors) |
+| `sensor.hinge_status` | None | Whether a foldable device is closed, partially open, or fully open. [See Below](#hinge-sensors) |
 | [Keyguard Sensors](#keyguard-sensors) | None | Sensors that represent various states about the device being locked or secured. |
 | `sensor.last_reboot` | [See Below](#last-reboot-sensor) | The timestamp of the device's last reboot. |
 | `sensor.last_update` | None | The state will reflect the intent that caused the last update to get sent. |
@@ -738,7 +738,7 @@ These sensors will reflect health and fitness data stored by other apps on your 
 | `health_connect_sleep_unspecified_duration` | minutes | The amount of sleeping time without a more specific sleep stage in the last recorded sleep session. |
 | `health_connect_sleep_unknown_duration` | minutes | The amount of time with an unknown sleep stage in the last recorded sleep session. |
 | `health_connect_systolic_blood_pressure` | millimeters of Mercury | The last recorded systolic blood pressure. |
-| `health_connect_total_active_calories_burned` | kilocalories | <span class='beta'>BETA</span> Total amount of active calories burned since midnight, excluding basal metabolic rate (BMR). For the last activity\'s active calories, see `health_connect_active_calories_burned` above. |
+| `health_connect_total_active_calories_burned` | kilocalories | Total amount of active calories burned since midnight, excluding basal metabolic rate (BMR). For the last activity\'s active calories, see `health_connect_active_calories_burned` above. |
 | `health_connect_total_calories_burned` | kilocalories | Total amount of calories burned since midnight, including active & basal energy burned (BMR). |
 | `health_connect_vo2_max` | milliliters per minute per kilogram | The last recorded VO2 max score. |
 | `health_connect_weight` | grams | The last recorded weight. |
@@ -757,7 +757,7 @@ On a foldable device, these sensors report the position of the hinge. On a devic
 
 ![iOS](/assets/iOS.svg)On a folding iPhone, the sensors only update while the app is open.
 
-![Android](/assets/android.svg) <span class="beta">BETA</span> On Android 11 and later, the `sensor.hinge_status` sensor updates as soon as the device is folded or unfolded, even when the app is in the background. It uses the [WindowInfoTracker API](https://developer.android.com/reference/androidx/window/layout/WindowInfoTracker).
+![Android](/assets/android.svg) On Android 11 and later, the `sensor.hinge_status` sensor updates as soon as the device is folded or unfolded, even when the app is in the background. It uses the [WindowInfoTracker API](https://developer.android.com/reference/androidx/window/layout/WindowInfoTracker).
 
 The `sensor.hinge_status` sensor reports how far open the system considers the device. Possible states:
 

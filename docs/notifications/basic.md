@@ -622,7 +622,7 @@ automation:
             progress_max: 32
 ```
 
-#### Styling the progress bar <span class='beta'>BETA</span> {#styling-the-progress-bar}
+#### Styling the progress bar
 
 On Android 16.0+, you can customize the progress bar with segments, points, and icons.
 

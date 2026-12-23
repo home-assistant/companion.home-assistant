@@ -3,17 +3,14 @@ title: "Gestures"
 id: 'gestures'
 ---
 
-![Android](/assets/android.svg), ![iOS](/assets/iOS.svg)<br />
 You can set up gestures for quick actions whenever you are using the main Home Assistant UI.
 
 To view and change your gestures, go to [Settings](https://my.home-assistant.io/redirect/config/) > Companion app > Gestures. For each gesture, you can select from multiple actions or disable the gesture (by setting the action to "None").
 
 :::info
-For Android devices: if your device has gestures that work in any app, such as for screenshots, they may override Home Assistant gestures.
-:::
-
-:::tip
-<span class='beta'>BETA</span> One-finger gestures from the edge on Android are only supported when using button navigation. If you use gesture navigation, they are not available as the system back gesture will be triggered when swiping from the edge.
+For Android devices:
+ - If your device has gestures that work in any app, such as for screenshots, they may override Home Assistant gestures.
+ - One-finger gestures from the edge are only supported when using button navigation. If you use gesture navigation, they are not available as the system back gesture will be triggered when swiping from the edge.
 :::
 
 ## Available actions
