@@ -51,6 +51,27 @@ Long pressing any entity opens the more details screen. This screen contains mor
 
 The settings screen can be found at the bottom of the home screen. This is where you will be able to add favorites on the watch as well as configuring tiles. You will also find options to enable haptic feedback and/or a toast confirmation to know when you selected an entity. These settings will reflect on the home screen and the shortcuts tile.
 
+## To-do lists <span class='beta'>BETA</span>
+
+You can view and update your Home Assistant [to-do lists](https://www.home-assistant.io/integrations/todo/), such as your shopping list, on your watch. Open **To-do lists** from the app list of your watch. It has its own icon there and uses the same login as the Home Assistant app on your watch.
+
+<img alt="To-do lists on a Wear OS watch, showing the lists Groceries and Chores and the Settings button" src="/assets/android/wear_todo_lists.png" width="200" /> <img alt="The Groceries list on a Wear OS watch, showing two open items with their due dates and the Add item button" src="/assets/android/wear_todo_list_items.png" width="200" />
+
+The first screen shows all to-do lists on your server. Tap a list to see its open items. If an item has a due date, the date is shown below it, and overdue items are highlighted. Once a list has completed items, swipe left to see them on a second page.
+
+- To complete an item, tap it. To reopen a completed item, tap it again on the second page.
+- To add an item, tap **Add item** below the open items, then type or dictate the text.
+- To remove an item, touch and hold it, then confirm.
+- To remove all completed items at once, tap **Clear completed** on the second page. This does not ask for confirmation.
+
+While a list is open, changes made elsewhere, such as in the Home Assistant app on your phone, show up automatically.
+
+To keep the screen from turning off while a list is open, tap **Settings** below your lists and turn on **Keep screen on**. This uses more battery and is off by default.
+
+:::note
+To-do lists are not available offline. If your watch cannot reach your Home Assistant server, you see an error with a refresh button to try again.
+:::
+
 ## Tiles
 
 * The Shortcuts tile shows up to 7 shortcuts (<span class='beta'>BETA</span>: up to 14), which can be chosen from the settings section in the Wear OS app. You will be able to select the same set of entities you can access from the home screen.  Starting from Wear OS 3, any number of separately configurable tiles can be added, only limited by Wear OS's limit for the total number of tiles.
