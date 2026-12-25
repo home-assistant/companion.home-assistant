@@ -1,16 +1,16 @@
 ---
-title: "iOS Kiosk mode"
+title: "iOS & macOS Kiosk mode"
 id: 'ios-kiosk-mode'
 ---
 
-![iOS](/assets/iOS.svg)
+![iOS](/assets/iOS.svg) ![macOS](/assets/macOS.svg)
 
-Kiosk mode turns an iPhone or iPad into a dedicated Home Assistant display. It is designed for wall-mounted tablets, kitchen displays, bedside panels, and any setup where the device should stay on and show a single dashboard.
+Kiosk mode turns an iPhone, iPad, or Mac into a dedicated Home Assistant display. It is designed for wall-mounted tablets, kitchen displays, bedside panels, and any setup where the device should stay on and show a single dashboard.
 
-When kiosk mode is on, the app opens a chosen server and dashboard, can hide the Home Assistant sidebar and dashboard controls as well as the iOS status bar, keeps the screen awake, can reload the dashboard on a schedule, and shows a screensaver after a period of inactivity. A small, configurable button provides discreet access back to the kiosk settings, optionally protected by Face ID, Touch ID, or your device passcode.
+When kiosk mode is on, the app opens a chosen server and dashboard, can hide the Home Assistant sidebar and dashboard controls (as well as the iOS status bar on iPhone and iPad, or the window toolbar on macOS), keeps the screen awake, can reload the dashboard on a schedule, and shows a screensaver after a period of inactivity. A small, configurable button provides discreet access back to the kiosk settings, optionally protected by Face ID, Touch ID, or your device passcode/password.
 
 :::info
-Kiosk mode is iOS-only. Android users can achieve a similar setup with the [Home App (launcher)](android-home-app-launcher.md) feature.
+Kiosk mode is available on iOS, iPadOS, and macOS. Android users can achieve a similar setup with the [Home App (launcher)](android-home-app-launcher.md) feature.
 :::
 
 <p>
@@ -19,18 +19,18 @@ Kiosk mode is iOS-only. Android users can achieve a similar setup with the [Home
 
 ## Requirements
 
-- An iPhone or iPad with the Home Assistant Companion app installed.
+- An iPhone, iPad, or Mac with the Home Assistant Companion app installed.
 - To hide the sidebar and top bar controls, a version of Home Assistant whose frontend supports kiosk mode.
-- Face ID, Touch ID, or a device passcode set up on the device, if you want to require authentication to open the kiosk settings.
+- Face ID, Touch ID, or a device passcode/password set up on the device, if you want to require authentication to open the kiosk settings.
 
 ## Enabling kiosk mode
 
 1. Open the Home Assistant app.
-2. Go to **Settings** > **Companion app** > **Kiosk mode**.
+2. Go to **Settings** > **Companion app** > **Kiosk mode** (on macOS, **Home Assistant** > **Settings** (`⌘,`) > **Kiosk Mode**).
 3. Turn on **Enabled**.
 
 :::tip
-Kiosk mode configures what happens inside the Home Assistant app, but it can't prevent someone from leaving the app or turning the device off. For a truly dedicated display, also turn on [Guided Access](https://support.apple.com/en-us/111795) on the device: it locks the device to a single app until you enter a passcode. Triple-click the side or Home button to start Guided Access while the Home Assistant app is open.
+Kiosk mode configures what happens inside the Home Assistant app, but it can't prevent someone from leaving the app or turning the device off (including macOS shortcuts such as `⌘Q` or `⌘Tab`). On iPhone and iPad, for a truly dedicated display, also turn on [Guided Access](https://support.apple.com/en-us/111795): it locks the device to a single app until you enter a passcode. Triple-click the side or Home button to start Guided Access while the Home Assistant app is open.
 :::
 
 ## Display
@@ -50,9 +50,9 @@ Turn on **Authentication** to require Face ID, Touch ID, or your device passcode
 
 The **Customization** section controls how the kiosk behaves while it is running.
 
-- **Keep screen on**: Prevents the device from auto-locking, so the screen stays on. When off, the device follows its normal Auto-Lock setting from iOS **Settings** > **Display & Brightness** > **Auto-Lock**.
-- **Hide sidebar and top bar controls**: Hides the Home Assistant sidebar and the dashboard's edit, add, and search controls for a cleaner, read-only display. This relies on the Home Assistant frontend, so it requires 2025.2.0+ version of Home Assistant.
-- **Hide status bar**: Hides the iOS status bar (time, battery, Wi-Fi indicator) at the top of the screen.
+- **Keep screen on**: Prevents the device from auto-locking or putting the display to sleep while the app is active and unlocked. When off, the device follows its normal system sleep/Auto-Lock setting.
+- **Hide sidebar and top bar controls**: Hides the Home Assistant sidebar and the dashboard's edit, add, and search controls (and the native window toolbar on macOS) for a cleaner, read-only display. This relies on the Home Assistant frontend, so it requires 2025.2.0+ version of Home Assistant.
+- **Hide status bar** (iOS and iPadOS only): Hides the iOS status bar (time, battery, Wi-Fi indicator) at the top of the screen.
 - **Auto reload**: Reloads the dashboard automatically on a schedule. Choose **Never** or an interval from 1 minute to 1 hour.
 - **Screensaver**: Opens the screensaver settings (see [Screensaver](#screensaver) below).
 
@@ -70,7 +70,7 @@ Tapping the button opens the kiosk settings directly. If **Authentication** is o
 
 ## Screensaver
 
-After a period of inactivity, the screensaver replaces the dashboard with a lower-power display. Touching the screen wakes it back up to the dashboard.
+After a period of inactivity, the screensaver replaces the dashboard with a lower-power display. Touching the screen (or clicking, moving the pointer, or pressing a key on macOS) wakes it back up to the dashboard.
 
 In the **Screensaver** screen:
 
@@ -79,9 +79,9 @@ In the **Screensaver** screen:
   - **Clock**: A full-screen clock.
   - **Dim**: Keeps the dashboard visible but dimmed.
   - **Blank**: A black screen. The most power-efficient option, and the best choice for OLED displays.
-- **Time to start**: How long the device must be untouched before the screensaver activates, from 30 seconds to 1 hour. Choose **Push notification controlled** to disable the inactivity timer entirely and only show or hide the screensaver through [remote commands](#remote-commands).
-- **Dim level**: When **Mode** is set to **Dim**, controls how bright the screen stays.
-- **Wake on camera motion**: Use the front camera to detect motion and treat it as activity, like touching the screen. See [Wake on camera motion](#wake-on-camera-motion) below. Only shown on devices with a front camera.
+- **Time to start**: How long the device must be idle before the screensaver activates, from 30 seconds to 1 hour. Choose **Push notification controlled** to disable the inactivity timer entirely and only show or hide the screensaver through [remote commands](#remote-commands).
+- **Dim level**: Controls how bright the screen stays in **Dim** mode (on iOS and iPadOS, dimming can also lower hardware display brightness; on macOS, it adjusts the dimming overlay).
+- **Wake on camera motion** (iOS and iPadOS only): Use the front camera to detect motion and treat it as activity, like touching the screen. See [Wake on camera motion](#wake-on-camera-motion) below. Only shown on supported devices with a front camera.
 
 When **Mode** is set to **Clock**, you can also adjust:
 
@@ -129,10 +129,10 @@ The available commands are:
 | `kiosk_set_screensaver_brightness` | Set the screensaver dim level (how bright the screen stays in `dim` mode). Requires `level`, a percentage from `0` to `100`. |
 | `kiosk_show_camera` | Show a full-screen camera stream. Requires an `entity_id` pointing to a `camera.` entity. |
 | `kiosk_hide_camera` | Hide the camera stream. |
-| `kiosk_set_brightness` | Set the screen brightness. Requires `level`, a percentage from `0` to `100`. |
-| `kiosk_set_volume` | Set the system volume. Requires `volume`, a percentage from `0` to `100`. |
+| `kiosk_set_brightness` | Set the screen brightness (iOS and iPadOS only; ignored on macOS). Requires `level`, a percentage from `0` to `100`. |
+| `kiosk_set_volume` | Set the system volume (iOS and iPadOS only; ignored on macOS). Requires `volume`, a percentage from `0` to `100`. |
 | `kiosk_reload` | Reload the dashboard. |
-| `kiosk_default` | Return to the configured kiosk server and dashboard (or the server default when no dashboard is set). Useful to make sure the kiosk is back on its main dashboard after someone has navigated away. |
+| `kiosk_default` | Dismiss any open camera overlay and return to the configured kiosk server and dashboard (or the server default when kiosk mode is off or no dashboard is set). Useful to make sure the kiosk is back on its main dashboard after someone has navigated away. |
 
 ```yaml
 automation:
