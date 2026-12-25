@@ -13,6 +13,7 @@ module.exports = {
 ],
     'Core Features': [
       'core/core',
+      'core/ios-dashboard-preview',
       'core/android-flavors',
       'core/location',
       'core/sensors'],

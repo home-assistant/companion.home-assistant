@@ -1,0 +1,33 @@
+---
+title: "Saved dashboard preview on iOS"
+id: "ios-dashboard-preview"
+---
+
+<span className="beta">BETA</span> ![iOS](/assets/iOS.svg)
+
+Your iPhone or iPad can show a saved image of your dashboard while the Companion app reconnects. The **Offline** label shows when the app saved the image. Tap the label to see connection options. Tapping a card in the image won't control a device.
+
+:::caution
+The preview can show camera images, lock states, and other private information before Home Assistant confirms your session. Leave this option off on shared devices. Wait for the live dashboard before relying on a device's state.
+:::
+
+## Turn on the preview
+
+1. Go to [**Settings**](https://my.home-assistant.io/redirect/config/) > **Companion app** > **General**.
+2. Turn on **Offline dashboard summary**. It's off by default.
+3. Return to your dashboard. Close any dialogs, leave edit mode, and give the cards a few seconds to load.
+4. If you use both portrait and landscape, turn your device and let the dashboard load in the other orientation too.
+
+## What the app saves
+
+The app saves the visible part of a supported web dashboard, including custom cards, and a summary of dashboard values. It can show this information for up to 24 hours. You still need a connection to load the live dashboard and control devices.
+
+The app keeps separate images for portrait and landscape. For example, if you close the app in landscape and reopen it in portrait, the app looks for the last portrait image. If no image fits the current window, the app skips the image. This can happen when you resize a window on iPad.
+
+## Using a local HTTP address
+
+HTTP connections are unencrypted. If you set up a home network, the app can use the preview over HTTP when it recognizes that network and the server matches your internal address and port. If you haven't set up a home network, the preview may be available on any Wi-Fi network when the app uses a configured local server address. Your [connection security settings](../getting_started/connection_security_level.mdx) still apply.
+
+## Delete saved previews
+
+Turn off **Offline dashboard summary** to delete saved images and summaries for all servers on this device. Removing a server also clears its saved previews.
