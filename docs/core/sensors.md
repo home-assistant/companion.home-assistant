@@ -45,7 +45,7 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `binary_sensor.focus` | None | Whether focus is currently enabled. Requires iOS-2021.10 or later, macOS 12 update later this year. Will not work if Home Assistant is in the "Allowed Notifications" list, see [interruption level](../notifications/basic.md#interruption-level) for more. |
 | `sensor.geocoded_location` | [See Below](#geocoded-location-sensor) | Calculated address based on GPS data. |
 | `sensor.last_update_trigger` | None | The cause of the last update of location and sensor data from the device to Home Assistant |
-| `sensor.ssid` | `IP Address` (iOS only) | The human-readable name of the Wi-Fi network the device is currently connected to. When off Wi-Fi, this sensor will report `Not Connected`. On iOS, the `IP Address` attribute holds the IPv4 address the device has on the Wi-Fi network, for example `192.168.178.27`. The attribute is missing when the device has no address. |
+| `sensor.ssid` | None | The human-readable name of the Wi-Fi network the device is currently connected to. When off Wi-Fi, this sensor will report `Not Connected`. |
 | `sensor.storage` | [See Below](#storage-sensor) | The amount of total and available storage on your device. |
 
 ![iOS](/assets/iOS.svg)specific sensors
@@ -63,6 +63,7 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.floors_descended` | None | The approximate number of floors descended by walking. Since |
 | `sensor.hinge_angle` | None | How far a folding iPhone is open, in degrees, rounded to one decimal place. Only updates while the app is open. |
 | `sensor.hinge_status` | None | Whether a folding iPhone is closed, partially open, or fully open. Only updates while the app is open. [See Below](#hinge-sensors) |
+| `sensor.ip_address` | `IPv4 Address`, `IPv6 Addresses` | The device's IPv4 address on the Wi-Fi network, or its first IPv6 address if it has no IPv4 address. Reports `No Address` when connected without a usable address, and `Not Connected` when off Wi-Fi. |
 | [Kiosk sensors](#kiosk-sensors) | None | Sensors added by [Kiosk mode](../integrations/ios-kiosk-mode.md) that report the state of the kiosk device. |
 | `sensor.location_permission` | None | The current location permission that was selected by the user. The permission can be set via the location permission popup or modified in the iOS settings. |
 | `sensor.pose` | None | How a folding iPhone is being held. Only updates while the app is open. [See Below](#pose-sensor) |
