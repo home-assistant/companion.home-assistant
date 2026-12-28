@@ -48,7 +48,7 @@ Some things live outside the app, in iOS, and iOS treats the new app as a brand 
 
 - **Permissions**: location, notifications, camera, and the other permissions you granted. The new app asks for exactly the ones your existing app held.
 - **Widgets**: the system removes widgets when their app is deleted, so add them again to your Home Screen, or on the Mac to the desktop and Notification Center. What they show comes with you.
-- **Apple Watch app**: install the new app on your watch and add its complications to your watch faces again. Your complication choices come with you.
+- **Apple Watch app**: install the new app on your watch, sign in there, and add its complications to your watch faces again. The watch has its own sign-in, separate from your iPhone's, so it does not come with the transfer. Your complication choices do.
 - **Siri and Shortcuts**: recreate any Shortcuts that used your existing app, and pick the new app in the Shortcuts app if you had actions pointing at the old one.
 
 <img alt="The What moves over screen listing what comes with you and what you set up again manually" src="/assets/ios/app-transfer/what-moves-over.png" height="500"/>
@@ -129,7 +129,7 @@ The **Transfer complete** screen confirms how many servers came over and offers 
    <img alt="The existing app confirming it is now empty" src="/assets/ios/app-transfer/existing-app-erased.png" height="500"/>
    <img alt="The Transfer complete screen after the existing app was erased, listing the next steps" src="/assets/ios/app-transfer/complete-after-erase.png" height="500"/>
 
-2. Work through **Next steps**: add your widgets again, install the Apple Watch app, and recreate Shortcuts.
+2. Work through **Next steps**: add your widgets again, install the Apple Watch app and sign in on it, and recreate Shortcuts.
 3. Select **Continue**. If your existing app held permissions the new app has not been granted yet, the **Allow permissions again** screen lists exactly those. Select **Allow all** to answer the iOS prompts one after another, or allow them one at a time. Anything you decline here can be changed later in the iOS **Settings** app.
 
    <img alt="The Allow permissions again screen listing location and notifications" src="/assets/ios/app-transfer/permissions.png" height="500"/>
@@ -225,7 +225,7 @@ Yes, in one go, with their sign-ins and addresses.
 No. The transfer moves a setup from your existing app to the new app on the same device, once. There is no path back, and other devices transfer their own setup.
 
 **What happens to my Apple Watch and CarPlay?**
-Your choices of what they show come with you. Install the new app on your watch from the Watch app and add the complications to your faces again. CarPlay picks up the new app automatically.
+Your choices of what they show come with you. Install the new app on your watch from the Watch app and open it: it shows a code to sign in with. In the new app on your iPhone, open the Companion app settings, select **Configuration** under the **Apple Watch** section, select **Scan Code**, and log in to Home Assistant, once for each server you want on the watch. Scan it from there rather than with the Camera app, which may open your existing app while both are installed. Then add the complications to your faces again. CarPlay picks up the new app automatically.
 
 **What about widgets and Lock Screen widgets?**
 Add them again from the new app. The configuration behind each widget comes with you, so a re-added widget shows the same entities as before.
