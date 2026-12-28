@@ -225,7 +225,7 @@ Yes, in one go, with their sign-ins and addresses.
 No. The transfer moves a setup from your existing app to the new app on the same device, once. There is no path back, and other devices transfer their own setup.
 
 **What happens to my Apple Watch and CarPlay?**
-Your choices of what they show come with you. Install the new app on your watch from the Watch app and open it: it shows a code to sign in with. In the new app on your iPhone, open the Companion app settings, select **Configuration** under the **Apple Watch** section, select **Scan Code**, and log in to Home Assistant, once for each server you want on the watch. Scan it from there rather than with the Camera app, which may open your existing app while both are installed. Then add the complications to your faces again. CarPlay picks up the new app automatically.
+Your choices of what they show come with you. Install the new app on your watch from the Watch app and open it: it shows a code to sign in with. In the new app on your iPhone, open the Companion app settings, select **Configuration** under **Apple Watch & CarPlay**, select **Scan Code**, and log in to Home Assistant, once for each server you want on the watch. Scan it from there rather than with the Camera app, which may open your existing app while both are installed. Then add the complications to your faces again. CarPlay picks up the new app automatically.
 
 **What about widgets and Lock Screen widgets?**
 Add them again from the new app. The configuration behind each widget comes with you, so a re-added widget shows the same entities as before.
