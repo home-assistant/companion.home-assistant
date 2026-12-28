@@ -130,6 +130,70 @@ Send a sensor update to Home Assistant for all sensors, on all configured server
 
 Reload all Home Assistant widget timelines to refresh their data.
 
+### Finding entities
+
+<span class='beta'>BETA</span>
+
+Find actions return a list of items from Home Assistant that you can filter and pass to another action. For example, add **Find Lock**, filter it by **Area**, and pass the result to **Lock**.
+
+Unless noted otherwise, you can filter by name, area, device, floor, and server. Find actions require iOS 17 or later.
+
+| Action | What it finds |
+| ------ | ------------- |
+| **Find Entity to turn on or off** | Lights, switches, fans, and other entities you can turn on or off. |
+| **Find Entity with a state** | Entities whose state you can read, such as sensors, lights, and switches. |
+| **Find Dimmable light** | Lights whose brightness you can set. |
+| **Find Thermostat** | Thermostats. |
+| **Find Lock** | Locks. |
+| **Find Cover** | Covers, such as blinds, curtains, and garage doors. |
+| **Find Scene** | Scenes. |
+| **Find Script** | Scripts. |
+| **Find Automation** | Automations. |
+| **Find Camera** | Cameras. Filter by name or entity ID. |
+| **Find Page** | Dashboards and pages in the Home Assistant sidebar. No filters. |
+| **Find Server** | The Home Assistant servers set up in the app. No filters. |
+
+## Asking Siri without a shortcut
+
+<span class='beta'>BETA</span>
+
+On iOS 27.3 and later, Siri can use the Home Assistant actions directly. You don't need to build a shortcut first. Ask Siri, and it picks the action and fills in the details from what you said.
+
+### What you can ask for
+
+- Turn lights, switches, and fans on or off.
+- Open or close covers, such as blinds and garage doors.
+- Set the brightness of a light or the temperature of a thermostat.
+- Lock a lock. Siri can't unlock one.
+- Ask for the state of an entity, or show an entity in the app.
+- Activate a scene, run a script, or trigger an automation.
+- Send a request to [Assist](https://www.home-assistant.io/voice_control/) and hear its answer.
+- Get a snapshot from a camera.
+- List the items on a to-do list.
+- Open a dashboard page or the app settings.
+- Add an entity to the Apple Watch, CarPlay quick access, or the Mac toolbar.
+- Update sensors or reload widgets.
+
+### How to ask
+
+Name Home Assistant as the app that does the job. For example:
+
+- "Use Home Assistant to turn on the kitchen lights."
+- "Close the garage door with Home Assistant."
+- "What is the state of the living room blinds in Home Assistant?"
+
+:::tip
+If you start your request with "In Home Assistant, ...", Siri might look for the device in Apple Home instead and tell you it can't find it.
+:::
+
+The first time you ask, Siri asks whether it can help with requests like this in Home Assistant. Answer yes to continue.
+
+### If Siri can't find an entity
+
+- Use the name the entity has in Home Assistant.
+- To turn an entity on or off, assign it to an area in Home Assistant first.
+- Check the **Siri** settings in the app. Siri doesn't use the entities of a server you turned off there.
+
 ## Launching Shortcuts
 
 Shortcuts are deeply integrated into the OS. After creating one, you have numerous ways to launch them.
