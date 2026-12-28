@@ -48,6 +48,7 @@ module.exports = {
       'integrations/android-webview',
       'integrations/android-widgets',
       'integrations/app-events',
+      'integrations/assist',
       'integrations/gestures',
       'integrations/haptics',
       'integrations/sharing',
