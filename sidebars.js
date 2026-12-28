@@ -51,6 +51,7 @@ module.exports = {
       'integrations/gestures',
       'integrations/haptics',
       'integrations/sharing',
+      'integrations/ios-native-audio',
       'integrations/ios-kiosk-mode',
       'integrations/ios-reminders-sync',
       'integrations/ios-widgets',
