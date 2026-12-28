@@ -63,6 +63,7 @@ Not all ![iOS](/assets/iOS.svg) sensors are enabled by default. If you don't see
 | `sensor.floors_descended` | None | The approximate number of floors descended by walking. Since |
 | `sensor.hinge_angle` | None | How far a folding iPhone is open, in degrees, rounded to one decimal place. Only updates while the app is open. |
 | `sensor.hinge_status` | None | Whether a folding iPhone is closed, partially open, or fully open. Only updates while the app is open. [See Below](#hinge-sensors) |
+| `sensor.ip_address` | `IPv4 Address`, `IPv6 Addresses` | The device's IPv4 address on the Wi-Fi network, or its first IPv6 address if it has no IPv4 address. Reports `No Address` when connected without a usable address, and `Not Connected` when off Wi-Fi. |
 | [Kiosk sensors](#kiosk-sensors) | None | Sensors added by [Kiosk mode](../integrations/ios-kiosk-mode.md) that report the state of the kiosk device. |
 | `sensor.location_permission` | None | The current location permission that was selected by the user. The permission can be set via the location permission popup or modified in the iOS settings. |
 | `sensor.pose` | None | How a folding iPhone is being held. Only updates while the app is open. [See Below](#pose-sensor) |
