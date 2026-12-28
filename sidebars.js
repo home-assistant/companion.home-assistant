@@ -40,6 +40,7 @@ module.exports = {
     ],
     'Integrations': [
       'integrations/integrations',
+      'integrations/android-calendar-events',
       'integrations/android-device-controls',
       'integrations/android-media-controls',
       'integrations/android-home-app-launcher',
