@@ -51,7 +51,7 @@ Some things live outside the app, in iOS, and iOS treats the new app as a brand 
 - **Apple Watch app**: install the new app on your watch, sign in there, and add its complications to your watch faces again. The watch has its own sign-in, separate from your iPhone's, so it does not come with the transfer. Your complication choices do.
 - **Siri and Shortcuts**: recreate any Shortcuts that used your old app, and pick the new app in the Shortcuts app if you had actions pointing at the old one.
 
-<img alt="The What moves over screen listing what comes with you and what you'll need to set up again in the new app" src="/assets/ios/app-transfer/what-moves-over.png" height="500"/>
+<img alt="The What moves over screen listing what comes with you and what you'll set up again in the new app" src="/assets/ios/app-transfer/what-moves-over.png" height="500"/>
 
 ## Transferring your setup
 
@@ -69,7 +69,7 @@ This is the path most people take: your old app announces the move the first tim
 
    <img alt="The Get the new app first screen" src="/assets/ios/app-transfer/get-new-app.png" height="500"/>
 
-4. Review **What moves over**, then select **Transfer**. A short notice explains that iOS will ask you to allow a paste. Select **Continue**.
+4. Review **Transfer your setup**, then select **Transfer**. A short notice explains that iOS will ask you to allow a paste. Select **Continue**.
 5. Your old app prepares your setup. This takes a few seconds and shows a progress ring.
 
    <img alt="The progress screen in the old app" src="/assets/ios/app-transfer/packaging.png" height="500"/>
@@ -78,7 +78,7 @@ This is the path most people take: your old app announces the move the first tim
 7. The new app opens and iOS asks whether it may paste from your old app. Select **Allow Paste**. This is the handover itself; without it nothing is transferred. See [Why iOS asks about pasting](#why-ios-asks-about-pasting) below.
 8. The new app receives and applies your setup, signs in to your servers, and shows **Transfer complete**.
 
-   <img alt="The Transfer complete screen offering to erase the old app" src="/assets/ios/app-transfer/transfer-complete.png" height="500"/>
+   <img alt="The Transfer complete screen listing the next steps" src="/assets/ios/app-transfer/transfer-complete.png" height="500"/>
 
 Continue with [After the transfer](#after-the-transfer).
 
@@ -96,13 +96,13 @@ If you installed the new app first and opened it, its welcome screen notices you
 <img alt="The welcome screen of the new app with the Transfer your setup notice" src="/assets/ios/app-transfer/welcome-notice.png" height="500"/>
 
 1. On the welcome screen, select **Start my transfer** under **Transfer your setup**. If you already dismissed it, the notice appears again each time you return to the welcome screen while your old app is installed.
-2. Review what comes with you and what you'll need to set up again on the **Transfer your setup** screen, then select **Start transfer**. The same notice about allowing a paste appears; select **Continue**.
+2. Review what comes with you and what you'll set up again on the **Transfer your setup** screen, then select **Start transfer**. The same notice about allowing a paste appears; select **Continue**.
 
    <img alt="The Transfer your setup screen in the new app" src="/assets/ios/app-transfer/transfer-your-setup.png" height="500"/>
 
-3. The new app asks iOS to open your old app. If your old app does not come to the front, select **Open again** on the **Did the old app open?** screen.
+3. The new app asks iOS to open your old app. If your old app does not come to the front, select **Open again** on the **Continue in your old app** screen.
 
-   <img alt="The Did the old app open screen in the new app" src="/assets/ios/app-transfer/did-the-old-app-open.png" height="500"/>
+   <img alt="The Continue in your old app screen in the new app" src="/assets/ios/app-transfer/continue-in-your-old-app.png" height="500"/>
 
 4. In your old app, review **What moves over** and select **Transfer**, then **Continue** on the paste notice. If you changed your mind, **Do it later** returns you to the new app, which reports that your old app cancelled the transfer; nothing has changed in either app.
 5. Your old app prepares your setup and hands over to the new app. Select **Open** when iOS asks, and **Allow Paste** when the new app opens.
@@ -125,19 +125,14 @@ The copy on the pasteboard is removed as soon as the new app has read it, and it
 
 ## After the transfer
 
-The **Transfer complete** screen confirms how many servers came over and offers to tidy up:
+The **Transfer complete** screen confirms how many servers came over and lists your **Next steps**:
 
-1. Select **Erase old app**. Your old app opens, wipes everything it still holds, confirms **This app is now empty**, and brings you back. The new app then lists your **Next steps**. If you prefer to keep the old app a little longer, select **Keep it for now**; nothing stops you from erasing it later from its own screen.
-
-   <img alt="The old app confirming it is now empty" src="/assets/ios/app-transfer/existing-app-erased.png" height="500"/>
-   <img alt="The Transfer complete screen after the old app was erased, listing the next steps" src="/assets/ios/app-transfer/complete-after-erase.png" height="500"/>
-
-2. Work through **Next steps**: add your widgets again, install the Apple Watch app and sign in on it, and recreate Shortcuts.
-3. Select **Continue**. If your old app held permissions the new app has not been granted yet, the **Choose permissions again** screen lists exactly those. Select **Allow all** to answer the iOS prompts one after another, or allow them one at a time. Anything you decline here can be changed later in the iOS **Settings** app.
+1. Work through **Next steps**: add your widgets again, install the Apple Watch app and sign in on it, and recreate Shortcuts.
+2. Select **Continue**. If your old app held permissions the new app has not been granted yet, the **Choose permissions again** screen lists exactly those. Select **Allow all** to answer the iOS prompts one after another, or allow them one at a time. Anything you decline here can be changed later in the iOS **Settings** app.
 
    <img alt="The Choose permissions again screen listing location and notifications" src="/assets/ios/app-transfer/permissions.png" height="500"/>
 
-4. Delete your old app once everything works in the new app: from your Home Screen on iPhone and iPad, or from the Applications folder on the Mac. An erased app holds nothing, so there is no rush, but it is one less icon to confuse you later.
+3. Once everything works in the new app, you can delete your old app from your device. On iPhone and iPad, touch and hold its icon, select **Remove App**, and then **Delete App**. On the Mac, delete it from the Applications folder. There is no rush: your old app no longer connects to your servers, but it keeps its copy of your setup until you delete it.
 
 :::note
 Push notifications follow you automatically. Home Assistant sees one device, not two: your old app hands its registration to the new app, stops listening for notifications itself, and the new app registers its own notification token the first time it connects to each server. If a server is offline during the transfer, its notifications resume the next time the new app reaches it.
@@ -145,7 +140,7 @@ Push notifications follow you automatically. Home Assistant sees one device, not
 
 ## What your old app looks like afterwards
 
-Once it has handed over, your old app stays on a **Transfer sent** screen and no longer connects to any server. From there you can open the new app, erase the old app, or select **Transfer again** if the new app did not receive everything. An old app that has nothing set up shows **The Home Assistant Companion app has a new home** instead and only offers to get the new app: it cannot add servers any more.
+Once it has handed over, your old app stays on a **Transfer sent** screen and no longer connects to any server. From there you can open the new app, or select **Transfer again** if the new app did not receive everything. If you delete your old app and install it again later, it returns to this screen. An old app that has nothing set up shows **The Home Assistant Companion app has a new home** instead and only offers to get the new app: it cannot add servers any more.
 
 <img alt="The Transfer sent screen in the old app" src="/assets/ios/app-transfer/transfer-sent.png" height="500"/>
 <img alt="The old app with no servers, pointing to the new app" src="/assets/ios/app-transfer/no-servers.png" height="500"/>
@@ -156,7 +151,7 @@ The transfer is designed so that a failed attempt never costs you anything: your
 
 ### Nothing was received from your old app
 
-The new app opened but shows **The transfer did not complete** with a message about nothing being received, or asks you to allow the paste. You declined **Allow Paste**, or the handover was interrupted (for example, the new app was not opened within a minute).
+The new app opened but shows **The transfer did not complete** with a message about nothing being received. You declined **Allow Paste**, or the handover was interrupted (for example, the new app was not opened within a minute).
 
 1. Select **Try again** in the new app. It asks your old app to send your setup once more.
 2. When the new app opens again, select **Allow Paste**.
@@ -169,9 +164,9 @@ If you also declined the paste permission permanently, iOS stops asking. Open th
 
 The new app cannot reach your old app. Make sure the old app is installed and updated, then select **Open again**. If iOS shows an **Open in** prompt, select **Open**.
 
-### The new app could not receive the transfer
+### Your setup did not transfer {#the-new-app-could-not-receive-the-transfer}
 
-Your old app could not open the new app, or could not hand over your setup. Nothing has been transferred, and your old app still holds everything.
+Your old app shows **Your setup did not transfer**. It could not open the new app, or could not hand over your setup. Nothing has been transferred, and your old app still holds everything.
 
 1. Make sure the new app is installed. If it is missing, install it from the App Store.
 2. Select **Try again** in your old app, and select **Open** if iOS shows an **Open in** prompt.
@@ -179,7 +174,7 @@ Your old app could not open the new app, or could not hand over your setup. Noth
 
 **Get help with the transfer** on that screen opens this section. **Do it later** leaves the transfer for another time and your old app continues to work normally.
 
-<img alt="The old app reporting that the new app could not receive the transfer" src="/assets/ios/app-transfer/could-not-receive.png" height="500"/>
+<img alt="The old app reporting that your setup did not transfer" src="/assets/ios/app-transfer/could-not-receive.png" height="500"/>
 
 ### The new app is missing a server or a setting
 
@@ -187,7 +182,7 @@ Open your old app, which is still on its **Transfer sent** screen, and select **
 
 ### The new app was already set up before the transfer
 
-If you set the new app up by hand first, or ran the transfer on it before, it asks **Replace this app's setup?** before touching anything. **Replace with the transfer** discards what the new app holds and brings over your old app's setup. **Keep this app's setup** cancels the transfer and sends your old app back to normal operation.
+If you set the new app up by hand first, or ran the transfer on it before, it asks **Replace this app's setup?** before touching anything. **Transfer and replace** discards what the new app holds and brings over your old app's setup. **Keep this app's setup** cancels the transfer and sends your old app back to normal operation.
 
 <img alt="The Replace this app's setup question in the new app" src="/assets/ios/app-transfer/replace-setup.png" height="500"/>
 
@@ -195,9 +190,9 @@ If you set the new app up by hand first, or ran the transfer on it before, it as
 
 Select **Set up manually** on the failure screen and confirm. The new app starts from its welcome screen and you add your servers the usual way, signing in with your username and password. Your old app keeps its setup, so nothing is lost; delete it once the new app is set up.
 
-### You already erased or deleted your old app
+### You already deleted your old app
 
-An erased app holds nothing, and a deleted app cannot be recovered from the device. If the transfer had completed, your setup is in the new app and there is nothing to do. If it had not, set the new app up manually with your sign-in details; this is why keeping them within reach is part of the preparation.
+If the transfer had completed, your setup is in the new app and there is nothing to do. If it had not, set the new app up manually with your sign-in details; this is why keeping them within reach is part of the preparation.
 
 ### You signed in again but notifications do not arrive
 
