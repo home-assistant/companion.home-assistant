@@ -720,6 +720,29 @@ On Android you have the option for making a notification only alert once on the 
             alert_once: true
 ```
 
+### Insistent Notification <span class='beta'>BETA</span> {#insistent-notification}
+
+![Android](/assets/android.svg)<br />
+Set `insistent: true` to repeat the sound and vibration of a notification until you react to it, for example to find your phone. This uses Android's [`FLAG_INSISTENT`](https://developer.android.com/reference/android/app/Notification#FLAG_INSISTENT). The default is `false`.
+
+The sound stops when you open the notification shade, tap, swipe away or reply to the notification, when it is removed with [`clear_notification`](#clearing), or when its [`timeout`](#notification-timeout) expires. Android plays one notification sound at a time, so the loop always belongs to the most recent notification that made a sound. A newer normal notification ends the loop. A newer insistent notification takes it over, and only reacting to that one stops it. A notification that makes no sound does not repeat either, for example on a channel with an [importance](#notification-channel-importance) below `default` or while Do Not Disturb silences it.
+
+Combine it with the [alarm stream](critical.md) to ring even when the device is on silent or vibrate:
+
+```yaml
+action: notify.mobile_app_<your_device_id_here>
+data:
+  title: Find my phone
+  message: Here I am
+  data:
+    channel: alarm_stream
+    insistent: true
+    timeout: 120
+    tag: find_phone
+```
+
+The option is ignored on Wear OS and for notifications with `car_ui: true`.
+
 ### Notification Status Bar Icon
 ![Android](/assets/android.svg)<br />
 
