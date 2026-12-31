@@ -149,12 +149,14 @@ Once it has handed over, your old app stays on a **Transfer sent** screen and no
 
 The transfer is designed so that a failed attempt never costs you anything: your old app keeps your setup until the new app has it, and you can try as many times as you like.
 
-### Nothing was received from your old app
+### The transfer did not complete
 
-The new app opened but shows **The transfer did not complete** with a message about nothing being received. You declined **Allow Paste**, or the handover was interrupted (for example, the new app was not opened within a minute).
+The new app shows **The transfer did not complete**. The most common reasons are that you declined **Allow Paste** or that the handover was interrupted (for example, the new app was not opened within a minute). It also happens when you select **Do it later** in your old app, or when your old app is out of date.
 
-1. Select **Try again** in the new app. It asks your old app to send your setup once more.
-2. When the new app opens again, select **Allow Paste**.
+1. Make sure your old app is updated to its latest version.
+2. Select **Try again** in the new app. It asks your old app to send your setup once more.
+3. Select **Transfer** in your old app.
+4. When the new app opens again, select **Allow Paste** if iOS asks.
 
 If you also declined the paste permission permanently, iOS stops asking. Open the iOS **Settings** app, select **Home Assistant**, and set **Paste from Other Apps** to **Ask** or **Allow**, then select **Try again**.
 
@@ -168,13 +170,19 @@ The new app cannot reach your old app. Make sure the old app is installed and up
 
 Your old app shows **Your setup did not transfer**. It could not open the new app, or could not hand over your setup. Nothing has been transferred, and your old app still holds everything.
 
-1. Make sure the new app is installed. If it is missing, install it from the App Store.
-2. Select **Try again** in your old app, and select **Open** if iOS shows an **Open in** prompt.
-3. If it keeps failing, see [Need help?](#need-help).
-
-**Get help with the transfer** on that screen opens this section. **Do it later** leaves the transfer for another time and your old app continues to work normally.
+Select **Try again**, and select **Open** if iOS shows an **Open in** prompt. **Do it later** leaves the transfer for another time and your old app continues to work normally.
 
 <img alt="The old app reporting that your setup did not transfer" src="/assets/ios/app-transfer/could-not-receive.png" height="500"/>
+
+If it fails a second time, your old app shows **Your setup did not transfer again** with the steps to try:
+
+1. Make sure the new app is installed and up to date. If it is missing, install it from the App Store.
+2. Restart your device, then open your old app again.
+3. Select **Try again**, or **Transfer** if you restarted your device. Select **Open** if iOS asks to open the new app.
+
+If it still fails, see [Need help?](#need-help).
+
+<img alt="The old app listing the steps to try after the transfer failed again" src="/assets/ios/app-transfer/could-not-receive-again.png" height="500"/>
 
 ### The new app is missing a server or a setting
 
