@@ -64,7 +64,7 @@ Because of this, widgets are not suitable for information that must be up to the
 
 Many widgets show the time of their last update, together with a refresh icon. Select it to reload the widget right away.
 
-To refresh your widgets more often, [send a silent push notification with the `update_widgets` command](../notifications/commands.md). You can create an automation that sends this notification whenever an entity you care about changes state. This command reloads the **Common Controls**, **Entities**, **Areas**, **Custom**, **To-do List**, **Gauge**, **Details**, and **Sensors** widgets. The other widgets refresh on their own schedule or when you select their refresh button.
+To refresh your widgets more often, [send a silent push notification with the `update_widgets` command](../notifications/commands.md). You can create an automation that sends this notification whenever an entity you care about changes state. This command reloads the **Common Controls**, **Entities**, **Areas**, **Custom**, **To-do List**, **Gauge**, **Details**, **Sensors**, and **Picture elements** widgets. The other widgets refresh on their own schedule or when you select their refresh button.
 
 If your widgets are stuck on a blank state or stop updating, open the companion app and go to **Settings** > **Companion app** > **Widgets**, then select **Reload all widgets**.
 
@@ -407,6 +407,52 @@ The **Open Page** widget opens any Home Assistant sidebar page.
   <img src='/assets/ios/open-page-widget.jpeg' alt="Open Page Widget" height="300"/>
   <img src='/assets/ios/open-page-widget-config.jpeg' alt="Open Page Widget Configuration" height="300"/>
 </p>
+
+## Picture elements
+
+<span class='beta'>BETA</span> The **Picture elements** widget puts a [picture elements card](https://www.home-assistant.io/dashboards/picture-elements/) from one of your dashboards on your Home Screen, for example a floor plan of your home. It shows the picture of the card with the icons where the card has them, drawn for the current states. For example, a room looks lit while its light is on.
+
+<img src="/assets/ios/widgets/picture-elements.png" alt="Picture elements widget in the medium size, showing a floor plan with three rooms. The living room is lit, and each room has an icon" width="370" />
+
+- Select the icon of a light or a switch to turn it on or off without opening the app. This applies to icons whose tap action in the card is **Toggle**.
+- Select any other icon to open the more info dialog of its entity in the app. This includes locks, covers, and other entities the card toggles, so that a stray tap on your Home Screen can't unlock a door.
+- Select the picture anywhere else to open the dashboard of the card in the app.
+- Select the time in the corner of the widget to read the states again right away.
+
+**Requirements:**
+
+- A dashboard with a picture elements card whose `image` is a still picture. A card that uses a camera or an image entity as its picture is not supported.
+- Elements that are positioned with `left` and `top` in percent. Elements positioned in pixels are not shown.
+
+**What the widget shows:**
+
+- The `image` of the card.
+- `image` elements, with the picture their `state_image` gives for the current state. They need a `width` in percent.
+- `state-icon`, `state-badge`, and `state-label` elements, each as an icon. Elements whose tap action is **Nothing** are not shown.
+
+Other elements, such as service buttons, conditional elements, and custom elements, are not shown.
+
+**Configuration options:**
+
+- **Card**: The picture elements card to show. The list has the picture elements cards of all your dashboards. Dashboards that are not built from cards you edit, such as the default overview before you take control of it, have no cards to list.
+- **Show last update time**: Displays in a corner of the widget when it last read the states, with a refresh icon. The widget picks the corner that is the farthest from the icons of the card, and moves the picture away from that corner as far as it has room, so that the time covers as little of the picture as possible. Enabled by default.
+- **Background**: What fills the widget where the picture doesn't reach. **From the picture** continues the colors the picture has along its edges. **Black** and **White** use that color instead, which also shows through a picture with a transparent background. Defaults to **From the picture**.
+- **Rotation**: Turns the picture a quarter turn to the left or to the right. The icons stay upright. Use it to fill a tall widget with a wide picture, for example the portrait version of the extra large size. Defaults to **None**.
+- **Numbered buttons**: Shows a number in place of each icon, and a button for each number beside the picture. Use it when the icons of your card are too close together to select the one you mean. The buttons do what the icons do. They need room beside the picture: in a size that the picture fills, such as the medium size with a wide floor plan, the widget keeps the icons. Disabled by default.
+
+The picture is always shown whole. Choose the widget size whose shape is the closest to your picture: for example, the medium size for a wide floor plan, and the large size for one that is about as tall as it is wide. A large picture is shown a little less sharp than in the app, because of the memory iOS gives a widget.
+
+The widget doesn't follow your home live. It reads the states when iOS reloads it, which is about every 15 minutes, after you select one of its icons, and when you select the time in its corner. A light that was turned on somewhere else looks off until then. If you select the icon of that light first, the widget asks for the light to be on, which it already is, and then shows it on.
+
+The widget keeps the last picture it loaded, so it still shows your home when the server can't be reached. The states are then the ones it last read, and the time in the corner stays the time it read them.
+
+The widget remembers a card by its picture and its title, so you can add, remove, and reorder the other cards of the dashboard. If you remove the card, or change its picture or its title, the widget asks you to select a card again. If several cards of a dashboard have the same picture, give each of them a title of its own.
+
+**Available in:**
+
+- System medium
+- System large
+- System extra large (iPadOS and macOS)
 
 ## Scripts
 
